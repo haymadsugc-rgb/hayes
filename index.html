@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080f08"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Journey Guide"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>Journey Guide</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#080f08;-webkit-tap-highlight-color:transparent;}
+    #root{min-height:100vh;}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+const { useState, useEffect } = React;
+
+// \u2500\u2500\u2500 RECIPES \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+const recipes = {
+  "Overnight Chia Oat Jars": {
+    emoji: "\uD83E\uDED9", prepTime: "10 min", cookTime: "Overnight chill", serves: "1 jar",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "Make 10 at once every Sunday \u2014 5 plain for you, 5 with protein powder for him. Label with initials so there's no mix-up.",
+    ingredients: [
+      { item: "Gluten-free rolled oats", qty: "1 cup" },
+      { item: "Chia seeds", qty: "3 tbsp" },
+      { item: "Unsweetened almond milk", qty: "1\u00BC cups" },
+      { item: "Banana, sliced", qty: "1 medium" },
+      { item: "Honey", qty: "1 tsp" },
+      { item: "Hemp seeds (HER jar)", qty: "2 tbsp" },
+      { item: "GF vanilla protein powder (HIS jar)", qty: "1 scoop" },
+    ],
+    steps: [
+      "Add oats and chia seeds to a mason jar and give it a quick stir.",
+      "Pour in almond milk and mix well so chia seeds don't clump at the bottom.",
+      "Add sliced banana and drizzle with honey.",
+      "HER JAR: scatter hemp seeds over the top.",
+      "HIS JAR: stir in 1 scoop of vanilla protein powder until fully dissolved.",
+      "Seal tightly and refrigerate overnight \u2014 minimum 6 hours.",
+      "Grab straight from the fridge in the morning. No heating needed.",
+    ],
+  },
+  "Slow Cooker Chili": {
+    emoji: "\uD83E\uDED5", prepTime: "20 min", cookTime: "6\u20138 hrs (slow cooker)", serves: "8 portions \u2014 4 each",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "This is your first task on Sunday morning \u2014 it runs completely hands-off while you do the rest of prep.",
+    ingredients: [
+      { item: "Lean ground beef (90/10)", qty: "700g / 1.5 lbs" },
+      { item: "Kidney beans, canned, drained", qty: "2 \u00D7 400g cans" },
+      { item: "Diced tomatoes, canned", qty: "2 \u00D7 400g cans" },
+      { item: "Red bell pepper, diced", qty: "2 large" },
+      { item: "Yellow onion, diced", qty: "1 large" },
+      { item: "Garlic, minced", qty: "4 cloves" },
+      { item: "GF beef broth", qty: "1 cup / 240ml" },
+      { item: "Chili powder (GF certified)", qty: "2 tbsp" },
+      { item: "Ground cumin", qty: "1 tbsp" },
+      { item: "Smoked paprika", qty: "1 tsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+    ],
+    steps: [
+      "Brown ground beef in a skillet over medium-high heat, breaking up as it cooks. Drain excess fat.",
+      "Add diced onion and bell pepper to the same pan. Cook 3\u20134 min until softened.",
+      "Add minced garlic and cook 1 more minute.",
+      "Transfer everything to the slow cooker.",
+      "Add drained kidney beans, canned tomatoes, beef broth, chili powder, cumin, paprika, salt and pepper.",
+      "Stir to combine. Cover and cook on LOW 6\u20138 hours (or HIGH 3\u20134 hours).",
+      "Taste and adjust seasoning at the end.",
+      "Portion into 8 containers. Serve with \u00BD avocado and side salad (her) or GF corn tortilla (him).",
+    ],
+  },
+  "Roast Chicken (Double Batch)": {
+    emoji: "\uD83C\uDF57", prepTime: "15 min", cookTime: "1 hr 15 min", serves: "Mon\u2013Wed lunches for both",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "Two chickens at once. The shredded meat carries three days of lunches for both of you without any extra effort.",
+    ingredients: [
+      { item: "Whole chickens", qty: "2 \u00D7 1.5\u20132kg birds" },
+      { item: "Olive oil", qty: "4 tbsp" },
+      { item: "Garlic, minced", qty: "6 cloves" },
+      { item: "Fresh rosemary", qty: "4 sprigs" },
+      { item: "Fresh thyme", qty: "4 sprigs" },
+      { item: "Lemon, halved", qty: "2" },
+      { item: "Salt", qty: "2 tsp" },
+      { item: "Black pepper", qty: "1 tsp" },
+      { item: "Smoked paprika", qty: "1 tsp" },
+    ],
+    steps: [
+      "Preheat oven to 400\u00B0F / 200\u00B0C.",
+      "Pat both chickens completely dry with paper towels \u2014 this gives you crispy skin.",
+      "Mix olive oil, garlic, salt, pepper and paprika into a paste.",
+      "Rub the paste all over both chickens, getting under the skin on the breast.",
+      "Stuff each cavity with a halved lemon and herb sprigs.",
+      "Place in a large roasting pan (or 2 pans) and roast for 70\u201380 min until internal temp hits 165\u00B0F / 74\u00B0C.",
+      "Rest for 15 min, then shred all the meat off both carcasses.",
+      "Store in 2 airtight containers in the fridge. Use within 4 days.",
+    ],
+  },
+  "Sheet Pan Roasted Veg": {
+    emoji: "\uD83E\uDD55", prepTime: "15 min", cookTime: "35 min", serves: "Both all week",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "Roast these on a lower oven shelf at the same time as the chickens \u2014 one oven run does everything.",
+    ingredients: [
+      { item: "Sweet potatoes, cubed", qty: "4 medium" },
+      { item: "Broccoli, cut into florets", qty: "2 large heads" },
+      { item: "Asparagus, trimmed", qty: "2 bunches" },
+      { item: "Carrots, sliced diagonally", qty: "6 large" },
+      { item: "Courgette / Zucchini, sliced", qty: "3 medium" },
+      { item: "Olive oil", qty: "4 tbsp" },
+      { item: "Garlic powder", qty: "1 tsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+    ],
+    steps: [
+      "Preheat oven to 425\u00B0F / 220\u00B0C (400\u00B0F if sharing oven with chickens).",
+      "Chop everything into similar-sized pieces for even cooking.",
+      "Spread across 2 large baking sheets \u2014 don't crowd or they'll steam instead of roast.",
+      "Drizzle with olive oil, sprinkle garlic powder, salt and pepper over both trays.",
+      "Toss everything to coat, spread back out in a single layer.",
+      "Roast for 30\u201335 min, flipping once halfway through.",
+      "Cool completely before packing into one large airtight container. Keeps 4 days in the fridge.",
+    ],
+  },
+  "Big Batch Quinoa": {
+    emoji: "\uD83C\uDF3E", prepTime: "5 min", cookTime: "20 min", serves: "12 cups cooked \u2014 full week for both",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "Cook in broth, not water \u2014 the flavour difference is huge.",
+    ingredients: [
+      { item: "Dry quinoa (white or tri-colour)", qty: "3 cups" },
+      { item: "GF chicken or vegetable broth", qty: "6 cups" },
+      { item: "Salt", qty: "\u00BD tsp" },
+      { item: "Olive oil", qty: "1 tbsp" },
+    ],
+    steps: [
+      "Rinse quinoa in a fine mesh sieve under cold water for 60 seconds to remove bitterness.",
+      "Combine quinoa, broth, salt and olive oil in a large pot.",
+      "Bring to a boil over medium-high heat.",
+      "Reduce heat to low, cover tightly, and simmer 15\u201318 min until all liquid is absorbed.",
+      "Remove from heat and let steam, still covered, for 5 min.",
+      "Fluff with a fork.",
+      "Cool completely before storing in an airtight container. Keeps 5 days in the fridge.",
+    ],
+  },
+  "Herb Chicken Bowl": {
+    emoji: "\uD83C\uDF5A", prepTime: "5 min", cookTime: "0 min \u2014 assembly only", serves: "1 bowl",
+    tag: "Meal Prep", tagColor: "#0f766e",
+    tip: "This is pure assembly using Sunday's batch chicken. 5 minutes max.",
+    ingredients: [
+      { item: "Batch shredded chicken", qty: "200g (her) / 220g (him)" },
+      { item: "Cooked brown rice", qty: "1 cup (her) / \u00BE cup (him)" },
+      { item: "Batch roasted veg", qty: "1.5 cups" },
+      { item: "Cucumber, sliced", qty: "\u00BD" },
+      { item: "Tahini", qty: "2 tbsp" },
+      { item: "Lemon juice", qty: "1 tbsp" },
+      { item: "Water", qty: "1 tbsp (to thin dressing)" },
+      { item: "Avocado (HIM)", qty: "\u00BD sliced" },
+    ],
+    steps: [
+      "Add cooked brown rice to your bowl or meal prep container.",
+      "Place shredded chicken on one side and roasted veg on the other.",
+      "Add cucumber slices.",
+      "Mix tahini, lemon juice and a tbsp of water together until you have a drizzleable dressing.",
+      "Pour dressing over the bowl.",
+      "HIM: top with sliced avocado.",
+      "If meal prepping ahead: store dressing in a small separate container and add when eating.",
+    ],
+  },
+  "Quinoa Power Bowl": {
+    emoji: "\uD83E\uDD57", prepTime: "5 min", cookTime: "0 min \u2014 assembly only", serves: "1 bowl",
+    tag: "Meal Prep", tagColor: "#0f766e",
+    tip: "Another pure assembly job. Batch quinoa + roasted veg makes this a 4-minute lunch.",
+    ingredients: [
+      { item: "Batch cooked quinoa", qty: "1 cup" },
+      { item: "Batch roasted vegetables", qty: "1.5 cups" },
+      { item: "Chickpeas, drained", qty: "1 cup" },
+      { item: "Olive oil", qty: "1\u20132 tbsp" },
+      { item: "Lemon juice", qty: "1 tbsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+      { item: "Pumpkin seeds (HER)", qty: "2 tbsp" },
+      { item: "Grilled chicken breast (HIM)", qty: "150g, sliced" },
+    ],
+    steps: [
+      "Scoop quinoa into a bowl.",
+      "Add roasted veg and chickpeas alongside.",
+      "Drizzle with olive oil and lemon juice. Season with salt and pepper.",
+      "HER: scatter pumpkin seeds on top.",
+      "HIM: add sliced grilled chicken breast on top.",
+    ],
+  },
+  "Baked Salmon": {
+    emoji: "\uD83D\uDC1F", prepTime: "5 min", cookTime: "15 min", serves: "2",
+    tag: "Fresh Cook", tagColor: "#f59e0b",
+    tip: "The roasted veg is already done from Sunday \u2014 just bake the salmon. 20 minutes total.",
+    ingredients: [
+      { item: "Salmon fillets, skin-on", qty: "200g (her) + 220g (him)" },
+      { item: "Olive oil", qty: "2 tbsp" },
+      { item: "Garlic, minced", qty: "2 cloves" },
+      { item: "Lemon, zested and juiced", qty: "1" },
+      { item: "Fresh dill or parsley", qty: "Small handful" },
+      { item: "Salt & pepper", qty: "To taste" },
+      { item: "Batch roasted veg, reheated", qty: "1.5 cups each" },
+      { item: "Sweet potato (from batch)", qty: "1 medium each" },
+    ],
+    steps: [
+      "Preheat oven to 400\u00B0F / 200\u00B0C. Line a baking tray with parchment.",
+      "Place salmon fillets skin-side down on the tray.",
+      "Mix olive oil, garlic, lemon zest and juice. Brush generously over both fillets.",
+      "Season with salt and pepper. Scatter fresh herbs on top.",
+      "Bake 12\u201315 min until salmon flakes easily with a fork.",
+      "While salmon bakes, reheat roasted veg in a pan with a splash of olive oil for 3\u20134 min.",
+      "Serve salmon over reheated veg with sweet potato on the side.",
+    ],
+  },
+  "Turkey & Veg Soup": {
+    emoji: "\uD83C\uDF72", prepTime: "10 min", cookTime: "25 min", serves: "8 portions \u2014 4 each",
+    tag: "Batch Cook", tagColor: "#9333ea",
+    tip: "Make this Wednesday night \u2014 it's your Thursday and Friday lunches for both of you sorted in 35 minutes.",
+    ingredients: [
+      { item: "Lean ground turkey", qty: "600g / 1.3 lbs" },
+      { item: "Carrots, diced", qty: "4 large" },
+      { item: "Celery stalks, diced", qty: "4" },
+      { item: "Yellow onion, diced", qty: "1 large" },
+      { item: "Garlic, minced", qty: "4 cloves" },
+      { item: "GF chicken broth", qty: "1.5L / 6 cups" },
+      { item: "Dried thyme", qty: "1 tsp" },
+      { item: "Dried oregano", qty: "1 tsp" },
+      { item: "Bay leaves", qty: "2" },
+      { item: "Olive oil", qty: "1 tbsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+    ],
+    steps: [
+      "Heat olive oil in a large pot over medium-high heat.",
+      "Add ground turkey and cook, breaking it up, until browned all over \u2014 about 6 min.",
+      "Add onion, carrots and celery. Cook 4 min until slightly softened.",
+      "Add minced garlic and cook 1 more minute.",
+      "Pour in chicken broth. Add thyme, oregano, bay leaves, salt and pepper.",
+      "Bring to a boil, then reduce heat to low and simmer 20 min.",
+      "Remove bay leaves. Taste and adjust seasoning.",
+      "Portion into 8 containers \u2014 4 each. Refrigerate. Reheat at work in 3 min.",
+    ],
+  },
+  "Baked Cod": {
+    emoji: "\uD83D\uDC20", prepTime: "10 min", cookTime: "18 min", serves: "2",
+    tag: "Fresh Cook", tagColor: "#f59e0b",
+    tip: "You can buy pre-riced frozen cauliflower to skip the food processor entirely.",
+    ingredients: [
+      { item: "Cod fillets", qty: "220g (her) + 250g (him)" },
+      { item: "Olive oil", qty: "2 tbsp" },
+      { item: "Lemon, sliced into rounds", qty: "1" },
+      { item: "Garlic, minced", qty: "2 cloves" },
+      { item: "Cauliflower, riced", qty: "1 large head (or 600g frozen riced)" },
+      { item: "Butter or dairy-free alternative", qty: "1 tbsp" },
+      { item: "Fresh parsley, chopped", qty: "Handful" },
+      { item: "Frozen peas", qty: "1 cup" },
+      { item: "Salt & pepper", qty: "To taste" },
+      { item: "Batch quinoa \u2014 side (HIM)", qty: "\u00BD cup cooked" },
+    ],
+    steps: [
+      "Preheat oven to 400\u00B0F / 200\u00B0C.",
+      "Place cod on a lined baking tray. Drizzle with olive oil, lay lemon slices on top, scatter garlic over.",
+      "Season with salt and pepper. Bake 15\u201318 min until cod turns opaque and flakes easily.",
+      "Meanwhile, melt butter in a large pan over medium heat.",
+      "Add cauliflower rice and cook, stirring, for 5\u20136 min until tender.",
+      "Add frozen peas in the last 2 min. Season and stir in fresh parsley.",
+      "Serve cod over cauliflower rice.",
+      "HIM: add a side of batch quinoa.",
+    ],
+  },
+  "Grass-Fed Burger Bowl": {
+    emoji: "\uD83C\uDF54", prepTime: "5 min", cookTime: "12 min", serves: "2",
+    tag: "Fresh Cook", tagColor: "#f59e0b",
+    tip: "No bun needed \u2014 the bowl format is more filling and keeps it macro-friendly.",
+    ingredients: [
+      { item: "Lean grass-fed ground beef", qty: "180g (her) + 200g (him)" },
+      { item: "Garlic powder", qty: "\u00BD tsp" },
+      { item: "Onion powder", qty: "\u00BD tsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+      { item: "Batch roasted sweet potato", qty: "1 large each" },
+      { item: "Mixed greens", qty: "2 cups each" },
+      { item: "Tomato, sliced", qty: "2 medium" },
+      { item: "Avocado", qty: "1 (shared)" },
+      { item: "GF mustard or sauce", qty: "1 tbsp each" },
+    ],
+    steps: [
+      "Mix ground beef with garlic powder, onion powder, salt and pepper. Don't overwork.",
+      "Form into patties and cook in a hot pan or griddle over medium-high heat \u2014 4\u20135 min each side.",
+      "Rest patties for 2 min off the heat.",
+      "While patties rest, reheat batch sweet potato in the microwave (90 seconds) or in the pan.",
+      "Build bowls: lay greens as the base, add sweet potato, sliced tomato and avocado.",
+      "Place patty on top and drizzle with GF mustard or your sauce of choice.",
+    ],
+  },
+  "Tuna Stuffed Avocado": {
+    emoji: "\uD83E\uDD51", prepTime: "8 min", cookTime: "0 min", serves: "2",
+    tag: "No Cook", tagColor: "#22c55e",
+    tip: "Zero cooking. Keep canned tuna in your pantry and this is always a 10-minute high-protein lunch.",
+    ingredients: [
+      { item: "Wild tuna in water, canned, drained", qty: "2 \u00D7 150g cans (her) / 3 \u00D7 150g cans (him)" },
+      { item: "Ripe avocados", qty: "2 large each" },
+      { item: "Dijon mustard (GF)", qty: "1 tbsp" },
+      { item: "Celery, finely diced", qty: "2 stalks" },
+      { item: "Red onion, finely diced", qty: "\u00BC" },
+      { item: "Lemon juice", qty: "1 tbsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+      { item: "GF crackers", qty: "8\u201310 per person" },
+      { item: "Hard-boiled eggs, halved (HIM)", qty: "2" },
+      { item: "Mixed salad leaves (HER)", qty: "2 cups" },
+    ],
+    steps: [
+      "Drain tuna thoroughly and add to a mixing bowl.",
+      "Add dijon mustard, diced celery, red onion and lemon juice. Season and mix well.",
+      "Halve avocados and remove pits. Scoop a little extra flesh out to create more space.",
+      "Mash the scooped avocado flesh into the tuna mixture.",
+      "Spoon the tuna mixture generously back into the avocado halves.",
+      "HER: serve on a bed of salad leaves with GF crackers alongside.",
+      "HIM: add 2 hard-boiled egg halves and GF crackers on the side.",
+    ],
+  },
+  "High-Protein Smoothie Bowl": {
+    emoji: "\uD83E\uDED0", prepTime: "8 min", cookTime: "0 min", serves: "2",
+    tag: "Fresh Cook", tagColor: "#f59e0b",
+    tip: "Keep a\u00E7a\u00ED packets in the freezer. Freeze your bananas the night before for a thicker bowl.",
+    ingredients: [
+      { item: "Frozen a\u00E7a\u00ED packets", qty: "150g each (2 packets)" },
+      { item: "Frozen banana", qty: "2 (freeze night before)" },
+      { item: "GF vanilla protein powder", qty: "1.5 scoops each" },
+      { item: "Unsweetened almond milk", qty: "4 tbsp total (keep it thick)" },
+      { item: "GF granola", qty: "\u00BD cup each" },
+      { item: "Coconut flakes (HER)", qty: "2 tbsp" },
+      { item: "Hemp seeds (HER)", qty: "1 tbsp" },
+      { item: "Nut butter drizzle (HIM)", qty: "2 tbsp" },
+    ],
+    steps: [
+      "Break frozen a\u00E7a\u00ED packets into chunks and add to blender.",
+      "Add frozen banana, protein powder and 4 tbsp almond milk.",
+      "Blend on high \u2014 keep it thick. Add milk 1 tbsp at a time only if it won't blend.",
+      "Pour into 2 bowls \u2014 it should be thick enough to eat with a spoon.",
+      "HER bowl: top with granola, coconut flakes and hemp seeds.",
+      "HIS bowl: top with granola and a generous drizzle of nut butter.",
+      "Eat immediately \u2014 a\u00E7a\u00ED bowls melt quickly!",
+    ],
+  },
+  "Full GF Breakfast": {
+    emoji: "\uD83C\uDF73", prepTime: "5 min", cookTime: "15 min", serves: "2",
+    tag: "Fresh Cook", tagColor: "#f59e0b",
+    tip: "Sunday morning ritual \u2014 cook together before diving into your prep session.",
+    ingredients: [
+      { item: "Eggs", qty: "3 (her) + 4 (him)" },
+      { item: "GF sausages", qty: "1 (her) + 2 (him)" },
+      { item: "Baby spinach", qty: "2 large handfuls" },
+      { item: "Cherry tomatoes, halved", qty: "1 cup" },
+      { item: "Mushrooms, sliced", qty: "200g" },
+      { item: "GF sourdough or sandwich bread", qty: "2 slices each" },
+      { item: "Avocado (HER)", qty: "\u00BD" },
+      { item: "Olive oil or butter", qty: "1 tbsp" },
+      { item: "Salt & pepper", qty: "To taste" },
+    ],
+    steps: [
+      "Cook sausages in a pan over medium heat, turning occasionally, for 10\u201312 min until cooked through.",
+      "In the same pan, add mushrooms and cook 4\u20135 min until golden.",
+      "Add cherry tomatoes and spinach. Cook 2 min until spinach wilts.",
+      "Scramble or fry eggs in a little olive oil or butter to your preference.",
+      "Toast the GF bread while everything finishes cooking.",
+      "HER: plate with \u00BD sliced avocado alongside.",
+      "HIM: plate with an extra sausage.",
+      "Season well with salt and pepper.",
+    ],
+  },
+};
+
+// \u2500\u2500\u2500 SHOPPING LIST DATA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+// Budget-optimised for H-E-B New Braunfels, TX \u2014 target $150\u2013175/week for two
+// \uD83D\uDCA1 Key swaps: chicken thighs > whole chickens, tilapia > salmon/cod, 80/20 ground beef,
+//    frozen berries > fresh, canned tuna 5-pack, HEB Hill Country Fare & store brands throughout
+const shoppingCategories = {
+  "\uD83E\uDD69 Proteins & Meat  (~$42)": [
+    { item: "H-E-B 80/20 Ground Beef Chuck \u2014 Texas-Size Pack", qty: "~4.5 lbs / ~$18", note: "Chili + burger bowls. 80/20 is cheaper than 90/10 \u2014 drain the fat after browning. \u2705 Budget swap" },
+    { item: "Hill Country Fare Boneless Skinless Chicken Thighs", qty: "~3 lbs / ~$7", note: "Batch cook Mon\u2013Wed. Thighs are half the price of breast, juicier, and higher protein per dollar. \u2705 Budget swap" },
+    { item: "H-E-B Ground Turkey \u2014 93% Lean", qty: "1.3 lbs / ~$5", note: "Turkey soup (Wed night). HEB store brand saves ~$2 vs name brands." },
+    { item: "Wild-caught canned tuna in water \u2014 5-pack", qty: "5 \u00D7 5oz cans / ~$6", note: "Saturday lunch. HEB or Great Value brand. Skip the premium brands here." },
+    { item: "Tilapia fillets (fresh or frozen)", qty: "~1.5 lbs / ~$5", note: "Budget swap for salmon AND cod \u2014 tilapia is ~$3/lb vs $9+. Mild taste, same macros. \u2705 Budget swap" },
+    { item: "Eggs \u2014 18 ct carton", qty: "18 eggs / ~$4", note: "14 to boil + cooking. HEB store brand." },
+    { item: "H-E-B Smoked Sausage links (GF)", qty: "1 pack / ~$4", note: "Sunday breakfast. Check label \u2014 most smoked sausages are naturally GF." },
+    { item: "Kidney beans, canned", qty: "2 \u00D7 15oz cans / ~$2", note: "Chili. Hill Country Fare brand." },
+    { item: "Chickpeas, canned", qty: "2 \u00D7 15oz cans / ~$2", note: "Quinoa bowls. Hill Country Fare brand." },
+  ],
+  "\uD83E\uDD66 Fresh Produce  (~$28)": [
+    { item: "Bananas", qty: "~$3 bunch (14 bananas)", note: "Oat jars + shakes all week. Freeze 2 Friday night for Saturday smoothie bowl." },
+    { item: "Avocados", qty: "6 ripe / ~$4", note: "Reduced from 10\u201312. Stretch by using just \u00BC\u2013\u00BD per meal. Buy a mix of ripe + firm." },
+    { item: "Sweet potatoes", qty: "3 lb bag / ~$3", note: "Roasted veg batch + burger bowls. Bags are cheaper per lb than loose." },
+    { item: "Broccoli", qty: "2 crowns / ~$3", note: "Roasted veg batch. Crowns cheaper than floret bags." },
+    { item: "Carrots", qty: "2 lb bag / ~$2", note: "Roasted veg + turkey soup. Bags beat loose every time." },
+    { item: "Zucchini / Courgette", qty: "3 / ~$2", note: "Roasted veg batch." },
+    { item: "Baby spinach", qty: "1 \u00D7 10oz bag / ~$3", note: "Breakfast, salads, bowls. Make one bag stretch all week." },
+    { item: "Romaine hearts \u2014 3 pack", qty: "~$3", note: "Lettuce wraps Tuesday. 3-pack is cheapest per head." },
+    { item: "Yellow onion", qty: "3 lb bag / ~$2", note: "Chili + soup. Bags are cheaper per onion." },
+    { item: "Bell peppers \u2014 3 pack (any colour)", qty: "~$3", note: "Chili. Mixed 3-packs at HEB are a great value." },
+    { item: "Garlic bulbs", qty: "2 bulbs / ~$1", note: "All week." },
+    { item: "Lemons", qty: "4 / ~$2", note: "Dressings, fish, bowls. Buy a small bag if cheaper." },
+    { item: "Tomatoes on the vine", qty: "~1 lb / ~$2", note: "Budget swap for cherry tomatoes \u2014 same use, cheaper per lb. \u2705 Budget swap" },
+    { item: "Celery bunch", qty: "1 / ~$2", note: "Turkey soup + tuna mix." },
+    { item: "Cucumber", qty: "2 / ~$1.50", note: "Rice bowls, snacks." },
+    { item: "Mushrooms", qty: "8oz pkg / ~$2", note: "Sunday breakfast only." },
+  ],
+  "\uD83E\uDD5B Dairy & Alternatives  (~$14)": [
+    { item: "H-E-B unsweetened almond milk", qty: "2 \u00D7 half gallon / ~$5", note: "Oat jars, shakes. HEB store brand is well-priced. Reduced from 4L." },
+    { item: "H-E-B plain Greek yogurt (non-fat)", qty: "32oz tub / ~$5", note: "Snacks Mon + Wed. HEB store brand tub. Skip the individual cups \u2014 huge markup." },
+    { item: "H-E-B Cottage Cheese", qty: "16oz tub / ~$3", note: "Friday snacks. Regular cottage cheese is GF \u2014 check label." },
+    { item: "Butter", qty: "1 stick / ~$1.50", note: "Fish recipe + breakfast. Buy a 4-stick pack if you don't have any." },
+  ],
+  "\uD83C\uDF3E Pantry & Dry Goods  (~$40)": [
+    { item: "H-E-B GF Rolled Oats", qty: "42oz canister / ~$5", note: "10 oat jars + beyond. HEB sells certified GF oats. Check the label says 'gluten free'." },
+    { item: "Chia seeds", qty: "12oz bag / ~$5", note: "Oat jars + snacks. Walmart or HEB both stock these affordably." },
+    { item: "Quinoa", qty: "1 lb bag / ~$4", note: "Big batch cook all week. HEB store brand." },
+    { item: "Brown rice", qty: "2 lb bag / ~$2", note: "Mon\u2013Tue rice bowls. Hill Country Fare." },
+    { item: "HEB Chicken Broth (32oz cartons)", qty: "2 \u00D7 32oz / ~$4", note: "Turkey soup + quinoa. HEB store brand works perfectly." },
+    { item: "Diced tomatoes, canned", qty: "2 \u00D7 14.5oz cans / ~$2", note: "Chili. Hill Country Fare." },
+    { item: "Peanut butter", qty: "16oz jar / ~$3", note: "Both of you \u2014 snacks + shakes. Cheaper than almond butter, still high protein." },
+    { item: "Honey", qty: "12oz bottle / ~$4", note: "Oat jars + yogurt. HEB store brand." },
+    { item: "Olive oil", qty: "16oz bottle / ~$5", note: "All week. HEB store brand is solid." },
+    { item: "Yellow mustard or Dijon (GF)", qty: "1 bottle / ~$2", note: "Tuna mix + burger bowls. Plain yellow mustard is cheaper and naturally GF." },
+    { item: "Corn tortillas (Mission or HEB brand)", qty: "30 ct pack / ~$2", note: "His chili bowls + wraps. Corn tortillas are naturally GF \u2014 much cheaper than specialty GF bread." },
+    { item: "HEB GF Rolled Oats Crackers or rice cakes", qty: "1 pack / ~$3", note: "Soups + tuna. Rice cakes at ~$2 are the cheapest GF cracker option." },
+    { item: "Coconut milk, canned", qty: "1 \u00D7 13.5oz can / ~$1.50", note: "Thursday quinoa porridge. 1 can is enough." },
+    { item: "Chili powder", qty: "1 jar / ~$1.50", note: "Chili. HEB store brand spices are very affordable." },
+    { item: "Ground cumin", qty: "1 jar / ~$1.50", note: "Chili." },
+    { item: "Smoked paprika", qty: "1 jar / ~$1.50", note: "Chili + chicken." },
+    { item: "Garlic powder + Onion powder", qty: "1 jar each / ~$2", note: "Multiple recipes. Buy 2-for combo if on sale." },
+    { item: "Dried thyme + oregano + bay leaves", qty: "1 jar each / ~$4", note: "Turkey soup. Dollar Tree stocks spices at $1.25 \u2014 worth a stop." },
+  ],
+  "\uD83D\uDC8A Protein Powder  (~$15 this week)": [
+    { item: "BODYTECH Whey Protein \u2014 Vanilla (HEB Wellness dept)", qty: "Buy 1 tub / ~$25\u201330", note: "SKIP the expensive brands. HEB carries affordable whey in the health aisle. Or: Walmart Great Value whey protein is ~$20 for 2 lbs. One tub covers both of you for 2\u20133 weeks. \u2705 Big budget swap" },
+    { item: "\uD83D\uDCA1 Or skip protein powder entirely week 1", qty: "Save ~$15\u201325", note: "You can hit protein targets with eggs, chicken thighs, tuna, Greek yogurt and cottage cheese alone. Add powder in week 2 when budget allows." },
+  ],
+  "\u2744\uFE0F Frozen  (~$6)": [
+    { item: "Frozen mixed berries \u2014 12oz bag", qty: "~$3", note: "Friday snacks + oat jar topping. WAY cheaper than fresh berries. \u2705 Budget swap" },
+    { item: "Frozen peas \u2014 12oz bag", qty: "~$1.50", note: "Fish recipe." },
+    { item: "Frozen riced cauliflower \u2014 12oz bag", qty: "~$2", note: "Thursday dinner. Saves time and often cheaper than fresh cauliflower." },
+    { item: "Skip frozen a\u00E7a\u00ED this week", qty: "Save ~$8", note: "A\u00E7a\u00ED packets are $2 each \u2014 skip week 1. Do a banana + protein + frozen berry smoothie bowl instead for the same macros at 1/4 of the cost. \u2705 Budget swap" },
+  ],
+  "\uD83E\uDED9 One-Time Storage  (skip if you have these)": [
+    { item: "Mason jars \u2014 8 pack (Ball brand at Walmart)", qty: "~$10", note: "Reusable every week. Walmart is cheapest. Only buy if you don't already have jars." },
+    { item: "Meal prep containers \u2014 10 pack", qty: "~$8\u201310 at Walmart", note: "Only if needed. Dollar Tree has decent containers at $1.25 each." },
+  ],
+};
+
+// \u2500\u2500\u2500 MEAL DATA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+const weeklyMeals = {
+  Monday: {
+    breakfast: { name:"Overnight Chia Oat Jars", tag:"Batch Cook", recipeKey:"Overnight Chia Oat Jars", prepNote:"Pre-made Sunday night", you:{cals:630,protein:41,portion:"1 cup GF oats, 3 tbsp chia, 1\u00BC cup almond milk, 1 banana, 1 tsp honey, 2 tbsp hemp seeds"}, him:{cals:620,protein:44,portion:"1 cup GF oats, 3 tbsp chia, 1\u00BC cup almond milk, 1 banana + 1 scoop protein stirred in"} },
+    lunch: { name:"Herb Chicken Rice Bowl", tag:"Meal Prep", recipeKey:"Herb Chicken Bowl", prepNote:"Uses Sunday batch chicken", you:{cals:760,protein:52,portion:"200g shredded chicken, 1 cup brown rice, cucumber, roasted veg, 2 tbsp lemon tahini dressing"}, him:{cals:740,protein:56,portion:"220g shredded chicken, \u00BE cup brown rice, cucumber, roasted veg, 2 tbsp lemon tahini, \u00BD avocado"} },
+    dinner: { name:"Slow Cooker Chili", tag:"Batch Cook", recipeKey:"Slow Cooker Chili", prepNote:"Started Sunday morning \u2014 6 hrs in slow cooker", you:{cals:760,protein:56,portion:"2 cups chili, \u00BD avocado, side salad with olive oil dressing"}, him:{cals:740,protein:60,portion:"2 cups chili, \u00BD avocado, 1 GF corn tortilla, dollop GF sour cream"} },
+    snack: { name:"Greek Yogurt + Berries + Nuts", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"250g plain GF yogurt, 1 cup blueberries, 2 tbsp almond butter, 1 tbsp chia seeds"}, him:{cals:370,protein:40,portion:"200g plain GF yogurt, \u00BD cup blueberries, 1 scoop protein powder stirred in, 1 tbsp chia"} },
+  },
+  Tuesday: {
+    breakfast: { name:"Overnight Chia Oat Jars", tag:"Batch Cook", recipeKey:"Overnight Chia Oat Jars", prepNote:"Pre-made Sunday \u2014 grab & go", you:{cals:630,protein:41,portion:"Pre-made jar \u2014 grab & go"}, him:{cals:620,protein:44,portion:"Pre-made protein jar \u2014 grab & go"} },
+    lunch: { name:"Chicken Lettuce Wraps", tag:"Meal Prep", recipeKey:"Herb Chicken Bowl", prepNote:"Uses Sunday batch chicken", you:{cals:760,protein:52,portion:"200g chicken, 4 large romaine leaves, 1 avocado, 3 tbsp salsa, 2 tbsp GF hummus"}, him:{cals:740,protein:56,portion:"220g chicken, 4 large romaine leaves, 1 avocado, 3 tbsp salsa, side GF rice cakes"} },
+    dinner: { name:"Chili Bowl (Day 2)", tag:"Batch Cook", recipeKey:"Slow Cooker Chili", prepNote:"Leftover from Monday", you:{cals:760,protein:56,portion:"2 cups chili, \u00BD avocado, 1 cup cauliflower rice, squeeze lime"}, him:{cals:740,protein:60,portion:"2 cups chili, \u00BD avocado, 2 GF corn tortillas, shredded lettuce"} },
+    snack: { name:"Hard-Boiled Eggs + Veggies", tag:"Batch Cook", recipeKey:null, prepNote:"Eggs boiled Sunday \u2014 14 total", you:{cals:380,protein:37,portion:"3 eggs, 2 tbsp almond butter, cucumber & celery sticks, 1 oz mixed nuts"}, him:{cals:370,protein:40,portion:"3 eggs, 1 scoop GF protein shake (shaken with water), cucumber sticks"} },
+  },
+  Wednesday: {
+    breakfast: { name:"Overnight Chia Oat Jars", tag:"Batch Cook", recipeKey:"Overnight Chia Oat Jars", prepNote:"Pre-made Sunday", you:{cals:630,protein:41,portion:"Mid-week pre-made jar \u2014 grab & go"}, him:{cals:620,protein:44,portion:"Mid-week protein jar \u2014 grab & go"} },
+    lunch: { name:"Quinoa Power Bowl", tag:"Meal Prep", recipeKey:"Quinoa Power Bowl", prepNote:"Uses Sunday quinoa + roasted veg", you:{cals:760,protein:52,portion:"1 cup quinoa, 1.5 cups roasted veg, 1 cup chickpeas, 2 tbsp olive oil lemon dressing, 2 tbsp pumpkin seeds"}, him:{cals:740,protein:56,portion:"1 cup quinoa, 1.5 cups roasted veg, 1 cup chickpeas, 150g grilled chicken on top, 1 tbsp olive oil"} },
+    dinner: { name:"Baked Salmon + Roasted Veg", tag:"Fresh Cook", recipeKey:"Baked Salmon", prepNote:"Veg from Sunday batch", you:{cals:760,protein:56,portion:"200g salmon, 1.5 cups roasted veg, 1 medium sweet potato, 1 tbsp olive oil"}, him:{cals:740,protein:60,portion:"220g salmon, 1.5 cups roasted veg, sweet potato, asparagus, 1 tbsp olive oil"} },
+    snack: { name:"Protein Shake + Fruit + Nuts", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"1.5 scoops GF protein, 1 banana, 1 tbsp almond butter, 250ml almond milk \u2014 blended"}, him:{cals:370,protein:40,portion:"1.5 scoops GF protein, 1 banana, 1 tbsp peanut butter, 250ml almond milk \u2014 blended"} },
+  },
+  Thursday: {
+    breakfast: { name:"Quinoa Porridge", tag:"Batch Cook", recipeKey:"Big Batch Quinoa", prepNote:"Uses Sunday quinoa", you:{cals:630,protein:41,portion:"1\u00BC cup cooked quinoa, \u00BE cup coconut milk, cinnamon, 2 tbsp walnuts, 1 tbsp honey, 2 tbsp hemp seeds"}, him:{cals:620,protein:44,portion:"1\u00BC cup cooked quinoa, \u00BE cup coconut milk, cinnamon, 2 tbsp walnuts, 1 scoop vanilla protein stirred in"} },
+    lunch: { name:"Turkey & Veg Soup", tag:"Batch Cook", recipeKey:"Turkey & Veg Soup", prepNote:"Made Wednesday night", you:{cals:760,protein:52,portion:"2.5 cups soup, 2 GF oat crackers, 1 tbsp olive oil drizzle, side salad"}, him:{cals:740,protein:56,portion:"2.5 cups soup + extra 80g turkey, 2 GF oat crackers"} },
+    dinner: { name:"Baked Cod + Cauliflower Rice", tag:"Fresh Cook", recipeKey:"Baked Cod", prepNote:null, you:{cals:760,protein:56,portion:"220g cod, 2 cups cauliflower rice, herb butter, peas, lemon, side salad"}, him:{cals:740,protein:60,portion:"250g cod, 2 cups cauliflower rice, herb butter, peas, lemon, \u00BD cup quinoa on the side"} },
+    snack: { name:"Apple + Nut Butter + Protein", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"1 large apple, 3 tbsp almond butter, 1 GF protein bar (20g+ protein)"}, him:{cals:370,protein:40,portion:"1 large apple, 2 tbsp almond butter, 1 scoop GF protein shake with water"} },
+  },
+  Friday: {
+    breakfast: { name:"Overnight Chia Oat Jars", tag:"Batch Cook", recipeKey:"Overnight Chia Oat Jars", prepNote:"Last pre-made jar of the week", you:{cals:630,protein:41,portion:"Last pre-made large jar \u2014 end of week grab & go"}, him:{cals:620,protein:44,portion:"Last pre-made protein jar \u2014 end of week grab & go"} },
+    lunch: { name:"Turkey & Veg Soup (Day 2)", tag:"Batch Cook", recipeKey:"Turkey & Veg Soup", prepNote:"Leftover from Thursday", you:{cals:760,protein:52,portion:"2.5 cups leftover soup, 1 tbsp olive oil, GF crackers, small green salad"}, him:{cals:740,protein:56,portion:"2.5 cups soup + extra turkey, 2 GF oat crackers"} },
+    dinner: { name:"Grass-Fed Burger Bowl", tag:"Fresh Cook", recipeKey:"Grass-Fed Burger Bowl", prepNote:"Veg from Sunday batch", you:{cals:760,protein:56,portion:"180g beef patty, large roasted sweet potato, 2 cups greens, tomato, \u00BD avocado, GF mustard"}, him:{cals:740,protein:60,portion:"200g beef patty, roasted sweet potato, 2 cups greens, tomato, \u00BD avocado, GF sauce"} },
+    snack: { name:"Cottage Cheese + Berries", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"300g GF cottage cheese, 1 cup mixed berries, 1 tbsp honey, 2 tbsp flaxseeds"}, him:{cals:370,protein:40,portion:"300g GF cottage cheese, \u00BD cup mixed berries, 1 scoop protein powder stirred in"} },
+  },
+  Saturday: {
+    breakfast: { name:"High-Protein Smoothie Bowl", tag:"Fresh Cook", recipeKey:"High-Protein Smoothie Bowl", prepNote:"Freeze bananas Friday night!", you:{cals:630,protein:41,portion:"150g a\u00E7a\u00ED, 1 banana, 1.5 scoops GF protein, \u00BD cup GF granola, 2 tbsp coconut flakes, hemp seeds"}, him:{cals:620,protein:44,portion:"150g a\u00E7a\u00ED, 1 banana, 1.5 scoops GF protein, \u00BD cup GF granola, 2 tbsp nut butter drizzle"} },
+    lunch: { name:"Tuna Stuffed Avocado", tag:"No Cook", recipeKey:"Tuna Stuffed Avocado", prepNote:null, you:{cals:760,protein:52,portion:"2 cans tuna, 2 avocados, 1 tbsp dijon, celery, red onion, GF crackers, side salad"}, him:{cals:740,protein:56,portion:"2 cans tuna, 2 avocados, 1 tbsp dijon, celery, GF crackers, 2 hard-boiled eggs on the side"} },
+    dinner: { name:"Sheet Pan Chicken Thighs", tag:"Batch Cook", recipeKey:"Roast Chicken (Double Batch)", prepNote:"Roast extra \u2014 sets up next week", you:{cals:760,protein:56,portion:"3 chicken thighs (skin-on), 2 cups roasted veg, 1 medium sweet potato"}, him:{cals:740,protein:60,portion:"3 chicken thighs, 2 cups roasted veg, 1 medium sweet potato, extra side of quinoa"} },
+    snack: { name:"Mixed Nuts + Dark Chocolate", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"40g mixed nuts, 2 squares 85% dark chocolate, 1 GF protein bar"}, him:{cals:370,protein:40,portion:"40g mixed nuts, 2 squares 85% dark chocolate, 1 scoop GF protein shake"} },
+  },
+  Sunday: {
+    breakfast: { name:"Full GF Breakfast", tag:"Fresh Cook", recipeKey:"Full GF Breakfast", prepNote:"Cook together before prep session!", you:{cals:630,protein:41,portion:"3 eggs, 1 GF sausage, spinach, tomatoes, mushrooms, 2 GF toast, \u00BD avocado"}, him:{cals:620,protein:44,portion:"4 eggs, 2 GF sausages, spinach, tomatoes, mushrooms, 2 GF toast"} },
+    lunch: { name:"Batch Prep Lunch (Quinoa Bowl)", tag:"Meal Prep", recipeKey:"Quinoa Power Bowl", prepNote:"Eat while you prep \u2014 efficient!", you:{cals:760,protein:52,portion:"1 cup quinoa, 1.5 cups roasted veg, 150g chicken, olive oil & lemon dressing, pumpkin seeds"}, him:{cals:740,protein:56,portion:"1 cup quinoa, 1.5 cups roasted veg, 180g chicken, olive oil & lemon dressing"} },
+    dinner: { name:"Roast Chicken (Double Batch)", tag:"Batch Cook", recipeKey:"Roast Chicken (Double Batch)", prepNote:"Shred & store for Mon\u2013Wed lunches", you:{cals:760,protein:56,portion:"3 pieces chicken, large portion roasted veg, 1 sweet potato, GF gravy"}, him:{cals:740,protein:60,portion:"3 pieces chicken, large portion roasted veg, 1 sweet potato, GF gravy, side of quinoa"} },
+    snack: { name:"Protein Shake + Banana + Nut Butter", tag:"Quick Grab", recipeKey:null, prepNote:null, you:{cals:380,protein:37,portion:"1.5 scoops GF protein, 1 banana, 1.5 tbsp almond butter, 250ml almond milk"}, him:{cals:370,protein:40,portion:"1.5 scoops GF protein, 1 banana, 1 tbsp peanut butter, 250ml almond milk"} },
+  },
+};
+
+const prepGuide = [
+  { id:"chili",  emoji:"\uD83E\uDED5", title:"Slow Cooker Chili \u00D78 servings",      time:"20 min prep + 6 hrs",  stores:"4 days fridge / 3 months frozen", instructions:"START FIRST. Brown 700g beef, add kidney beans, diced tomatoes, peppers, GF spices. Slow cook 6\u20138 hrs on low. Portion into 8 containers." },
+  { id:"chicken",emoji:"\uD83C\uDF57", title:"Roast Chicken \u2014 Double Batch",        time:"1 hr 15 min",          stores:"4 days fridge",                   instructions:"Season 2 whole chickens with olive oil, garlic, herbs. Roast at 400\u00B0F ~75 min. Cool, shred all meat. Store in 2 airtight containers." },
+  { id:"veg",    emoji:"\uD83E\uDD55", title:"Sheet Pan Roasted Veg (2 pans)",      time:"35 min",               stores:"4 days fridge",                   instructions:"Roast alongside chickens. Chop sweet potatoes, asparagus, broccoli, carrots, courgette. Olive oil, salt, pepper. 425\u00B0F, 30\u201335 min." },
+  { id:"quinoa", emoji:"\uD83C\uDF3E", title:"Big Batch Quinoa \u2014 12 cups cooked",   time:"25 min",               stores:"5 days fridge",                   instructions:"Rinse 3 cups quinoa. Cook in 6 cups GF broth ~18 min. Season lightly. Enough for both all week \u2014 breakfasts, lunches, sides." },
+  { id:"eggs",   emoji:"\uD83E\uDD5A", title:"Hard-Boiled Eggs \u00D714",                 time:"12 min",               stores:"7 days fridge (unpeeled)",        instructions:"Place 14 eggs in cold water, bring to boil, cover and off heat 10\u201312 min. Ice bath. Store unpeeled \u2014 7 each for the week." },
+  { id:"jars",   emoji:"\uD83E\uDED9", title:"Overnight Chia Oat Jars \u00D710",          time:"15 min",               stores:"5 days fridge",                   instructions:"Make 10 jars \u2014 5 for you (no protein), 5 for him (1 scoop protein). Label clearly. Mon\u2013Fri breakfasts done." },
+  { id:"soup",   emoji:"\uD83C\uDF72", title:"Turkey & Veg Soup \u00D78 (make Wed night)",time:"30 min",               stores:"4 days fridge / frozen",          instructions:"Make WEDNESDAY night. Brown 600g turkey, add carrots, celery, onion, 1.5L GF broth, herbs. Simmer 20 min. 4 containers each for Thu\u2013Fri." },
+];
+
+const mealDays = Object.keys(weeklyMeals);
+const mealTagColors = { "Batch Cook":"#9333ea", "Meal Prep":"#0f766e", "Fresh Cook":"#f59e0b", "No Cook":"#22c55e", "Quick Grab":"#64748b" };
+const mealTagIcons  = { "Batch Cook":"\uD83E\uDD61", "Meal Prep":"\uD83D\uDCE6", "Fresh Cook":"\uD83C\uDF73", "No Cook":"\u26A1", "Quick Grab":"\u270B" };
+const mealTypeIcons = { breakfast:"\uD83C\uDF05", lunch:"\u2600\uFE0F", dinner:"\uD83C\uDF19", snack:"\uD83C\uDF4E" };
+
+// \u2500\u2500\u2500 WORKOUT BREAKDOWNS \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+// Keyed by person \u2192 phase id \u2192 day label
+const workoutBreakdowns = {
+  you: {
+    1: { // Phase 1 Foundation
+      "Mon": { title:"Full Body A", type:"Strength", duration:"30 min", warmup:"5 min: march on the spot, arm circles, hip circles, 10 glute bridges on floor",
+        exercises:[
+          {name:"Glute Bridge",sets:"3\u00D715",tip:"Squeeze glutes at the top, hold 2 sec. Keep feet flat, knees tracking over toes. Safe postpartum \u2014 no ab bracing needed."},
+          {name:"Resistance Band Clamshell",sets:"3\u00D715 each side",tip:"Lie on your side, knees bent. Open top knee like a clamshell. Targets the hip abductors \u2014 key for pelvic stability post-C-section."},
+          {name:"Seated Resistance Band Row",sets:"3\u00D712",tip:"Sit upright, band anchored in front. Pull elbows back past your ribs. No core strain \u2014 seated keeps it safe."},
+          {name:"Wall Push-Up",sets:"3\u00D712",tip:"Hands shoulder-width on wall, lean in and push back. Progress to incline push-up when this feels easy."},
+          {name:"Dead Bug",sets:"3\u00D78 each side",tip:"Lie on back, arms up, knees at 90\u00B0. Slowly extend opposite arm and leg toward floor without letting your back arch. The ultimate postpartum core exercise."},
+          {name:"Standing Band Pull-Apart",sets:"3\u00D715",tip:"Hold band at shoulder height, arms straight. Pull apart to a T-shape. Opens chest, strengthens rear delts."},
+        ],
+        cooldown:"5 min: child's pose, figure-4 glute stretch, diaphragmatic breathing (10 deep breaths \u2014 activates pelvic floor)"},
+      "Thu": { title:"Full Body B", type:"Strength", duration:"30 min", warmup:"5 min: hip circles, shoulder rolls, bodyweight glute bridges, cat-cow stretch",
+        exercises:[
+          {name:"Sumo Squat (bodyweight or light DB)",sets:"3\u00D712",tip:"Wide stance, toes pointed out 45\u00B0. Lower to where your thighs are parallel. Gentler on the pelvic floor than a standard squat."},
+          {name:"Band Hip Abduction (standing)",sets:"3\u00D715 each",tip:"Band around ankles, stand tall. Lift one leg out to the side. Hold a wall for balance. Fires glute medius \u2014 essential for hip stability."},
+          {name:"Dumbbell Curl to Press",sets:"3\u00D710",tip:"Start light (5\u20138 lbs). Curl up, press overhead. Control the movement \u2014 no arching your lower back."},
+          {name:"Bird Dog",sets:"3\u00D78 each side",tip:"On all fours, extend opposite arm and leg. Keep your hips level \u2014 imagine balancing a cup of water on your lower back."},
+          {name:"Resistance Band Chest Press (lying)",sets:"3\u00D712",tip:"Anchor band behind you, lie down or on an incline. Press forward like a bench press. Keeps load off pelvic floor."},
+          {name:"Pelvic Floor Breathing",sets:"5 breaths x 3",tip:"Inhale and let your belly and pelvic floor expand. On the exhale, gently lift the pelvic floor. Not a kegel \u2014 a coordinated breath. This is your foundation."},
+        ],
+        cooldown:"5 min: pigeon stretch (each side), seated spinal twist, pelvic floor release breathing"},
+      "Tue": { title:"Easy Peloton Ride", type:"Cardio", duration:"25 min", warmup:"Built into the ride",
+        exercises:[
+          {name:"Peloton Seated Ride",sets:"Full 25 min",tip:"Stay seated the entire ride. Choose a beginner or low-impact class. Resistance no higher than 35. This is about cardiovascular base building \u2014 not intensity."},
+          {name:"Target cadence",sets:"80\u201390 RPM",tip:"Keep it comfortable \u2014 you should be able to hold a conversation throughout."},
+        ],
+        cooldown:"3 min easy spin, then 5 min: calf stretch, hip flexor stretch, seated forward fold"},
+      "Fri": { title:"Brisk Walk", type:"Cardio", duration:"30 min", warmup:"First 5 min at gentle pace",
+        exercises:[
+          {name:"Brisk Walk",sets:"30 min total",tip:"Aim for a pace where you're breathing slightly harder but can still chat. Push the pram if needed \u2014 adds resistance naturally."},
+          {name:"Posture check",sets:"Every 5 min",tip:"Roll your shoulders back, engage your glutes gently as you walk, soft knee bend. This turns a walk into functional rehab."},
+        ],
+        cooldown:"5 min slow walk, then quad stretch, calf stretch, deep breathing"},
+      "Wed": { title:"Walk + Pelvic Floor", type:"Recovery", duration:"30 min", warmup:"None needed",
+        exercises:[
+          {name:"Gentle Walk",sets:"20 min",tip:"Easy pace, outdoors if possible. Fresh air and movement is the goal \u2014 no targets."},
+          {name:"Diaphragmatic Breathing",sets:"10 breaths x 3 sets",tip:"Sit or lie down. Breathe in for 4 counts, let belly rise. Breathe out for 6 counts, let it fall. No forcing. This heals your deep core."},
+          {name:"Pelvic Floor Activation",sets:"10 lifts x 3",tip:"Gently lift and hold for 3 sec, release fully for 5 sec. Always release fully \u2014 many postpartum women hold tension without realising it."},
+        ],
+        cooldown:"N/A \u2014 this IS the recovery session"},
+      "Sat": { title:"Gentle Walk + Mobility", type:"Recovery", duration:"20 min", warmup:"None needed",
+        exercises:[
+          {name:"Gentle Walk",sets:"10 min",tip:"Easy, enjoyable. Take the pram, listen to something you love."},
+          {name:"Hip Flexor Stretch (kneeling)",sets:"45 sec each side",tip:"Half-kneeling, front foot flat. Tuck your pelvis slightly and lean forward gently. Counters the sitting and carrying posture."},
+          {name:"Thoracic Rotation",sets:"8 each side",tip:"Seated or on all fours, rotate your upper back open. Brilliant for the tightness from nursing/feeding posture."},
+          {name:"Child's Pose",sets:"60 sec",tip:"Arms extended, hips back. Breathe into your lower back. True decompression."},
+        ],
+        cooldown:"Already a cooldown session"},
+      "Sun": { title:"Rest Day", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"Today is about recovery and meal prep. Your body repairs and gets stronger on rest days \u2014 not during training. Protect this day."}],
+        cooldown:"N/A"},
+    },
+    2: { // Phase 2 Building
+      "Mon": { title:"Upper Body Push", type:"Strength", duration:"40 min", warmup:"5 min: arm circles, band pull-aparts, wall angels, shoulder rolls",
+        exercises:[
+          {name:"Dumbbell Bench Press (or floor press)",sets:"3\u00D712 @ 10\u201315 lbs",tip:"Floor press is fine if no bench \u2014 elbows to 45\u00B0, press straight up. Easier on shoulders than a wide flare."},
+          {name:"Incline Push-Up",sets:"3\u00D712",tip:"Hands on a surface 12\u201318 inches high. Progress from Phase 1 wall push-ups. Control the descent (2 sec down)."},
+          {name:"Dumbbell Overhead Press",sets:"3\u00D710 @ 8\u201312 lbs",tip:"Stand or sit. Press straight up, don't flare ribs. Think about stacking wrists over elbows over shoulders."},
+          {name:"Lateral Raise",sets:"3\u00D712 @ 5\u20138 lbs",tip:"Slight bend in elbows. Lift to shoulder height only \u2014 higher stresses the rotator cuff. Slow and controlled."},
+          {name:"Tricep Overhead Extension",sets:"3\u00D712 @ 8\u201310 lbs",tip:"Hold one DB in both hands overhead. Lower behind head, extend back up. Keep elbows pointing forward."},
+          {name:"Pallof Press",sets:"3\u00D710 each side",tip:"Band anchored at chest height. Stand side-on, press the band straight out, hold 2 sec, return. Anti-rotation core \u2014 much safer than crunches."},
+        ],
+        cooldown:"5 min: chest doorway stretch, overhead tricep stretch, shoulder cross-body stretch"},
+      "Wed": { title:"Lower Body", type:"Strength", duration:"40 min", warmup:"5 min: leg swings, hip circles, bodyweight squats, glute bridges",
+        exercises:[
+          {name:"Goblet Squat",sets:"3\u00D712 @ 10\u201315 lbs",tip:"Hold DB at chest. Sit into your hips, chest tall. Go to parallel \u2014 don't force depth. The goblet position naturally improves form."},
+          {name:"Romanian Deadlift (RDL)",sets:"3\u00D710 @ 15\u201320 lbs",tip:"Hinge at hips, soft knee bend, DB slides down legs. Feel the hamstring stretch, then squeeze glutes to stand. No rounding the lower back."},
+          {name:"Reverse Lunge",sets:"3\u00D710 each leg",tip:"Step BACK (not forward) \u2014 much kinder on the pelvic floor and knees. Keep front shin vertical. Core gently braced."},
+          {name:"Lateral Band Walk",sets:"3\u00D715 steps each way",tip:"Band around ankles or just above knees. Slight squat, step wide. Fires glute medius \u2014 reduces hip drop and knee valgus."},
+          {name:"Single Leg Glute Bridge",sets:"3\u00D710 each side",tip:"Progress from double-leg glute bridge. One leg extended, drive through the grounded heel. Maximises glute activation."},
+          {name:"Pallof Press",sets:"3\u00D710 each side",tip:"Same as Monday \u2014 consistent anti-rotation core work every session."},
+        ],
+        cooldown:"5 min: pigeon stretch, figure-4, hamstring stretch (lying), hip flexor lunge stretch"},
+      "Fri": { title:"Full Body Circuit", type:"Strength", duration:"35 min", warmup:"5 min: full body dynamic warm-up \u2014 jumping jacks modified (step jacks), arm swings, hip circles",
+        exercises:[
+          {name:"Circuit \u00D7 3 rounds \u2014 Goblet Squat",sets:"12 reps",tip:"Move between exercises with 30 sec rest between rounds only."},
+          {name:"Circuit \u2014 DB Row",sets:"12 reps each arm",tip:"Hinge forward, brace core, pull elbow straight back. Squeeze at the top."},
+          {name:"Circuit \u2014 Push-Up (incline)",sets:"10 reps",tip:"Use a step or bench to reduce load if needed."},
+          {name:"Circuit \u2014 Reverse Lunge",sets:"10 reps each leg",tip:"Controlled and slow \u2014 form over speed in circuit training."},
+          {name:"Circuit \u2014 Dead Bug",sets:"8 reps each side",tip:"The constant in every session \u2014 your core rehab anchor."},
+          {name:"Circuit \u2014 Hip Thrust",sets:"15 reps",tip:"Shoulders on bench/sofa, drive hips up. Hold 2 sec at top. Great glute burnout at end of circuit."},
+        ],
+        cooldown:"5 min full body stretch: hips, chest, hamstrings, shoulders"},
+      "Tue": { title:"Peloton Moderate Ride", type:"Cardio", duration:"30 min", warmup:"Built into class",
+        exercises:[
+          {name:"Moderate Peloton Ride",sets:"30 min",tip:"Choose an intermediate class or manually set resistance 35\u201350. You can introduce light standing climbs from this phase \u2014 listen to your body."},
+          {name:"Target output",sets:"Moderate effort",tip:"You should be working harder than a conversation allows but not gasping. RPE 6\u20137 out of 10."},
+        ],
+        cooldown:"5 min cool-down spin, then stretch"},
+      "Sat": { title:"Walk or Peloton", type:"Cardio", duration:"40 min", warmup:"5 min easy",
+        exercises:[
+          {name:"Longer Walk or Easy Peloton",sets:"40 min",tip:"Your choice \u2014 go with how you feel. If energy is high, Peloton. If tired, outdoor walk. Both count. Active recovery matters."},
+        ],
+        cooldown:"5 min stretch"},
+      "Thu": { title:"Walk + Core Rehab", type:"Recovery", duration:"30 min", warmup:"None needed",
+        exercises:[
+          {name:"20 min Walk",sets:"20 min",tip:"Moderate pace. Focus on posture \u2014 shoulders back, glutes gently active, soft landing."},
+          {name:"Diaphragmatic Breathing",sets:"10 breaths x 3",tip:"Your breath IS your core rehab. Prioritise this."},
+          {name:"Dead Bug",sets:"2\u00D78 each side",tip:"Maintenance between full strength sessions."},
+          {name:"Bird Dog",sets:"2\u00D78 each side",tip:"Focus on keeping hips dead level throughout."},
+        ],
+        cooldown:"Pelvic floor breathing to finish"},
+      "Sun": { title:"Rest + Meal Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"Recovery day. Your muscles rebuild now, not during training. Prep your meals, protect your sleep."}],
+        cooldown:"N/A"},
+    },
+    3: { // Phase 3 Momentum
+      "Mon": { title:"Upper Body Push", type:"Strength", duration:"45 min", warmup:"5 min: band pull-aparts, arm circles, light DB press warm-up set",
+        exercises:[
+          {name:"Dumbbell Bench Press",sets:"4\u00D710 @ 15\u201320 lbs",tip:"Increase load from Phase 2. Focus on full range \u2014 touch chest on the way down, lock out at top."},
+          {name:"Overhead Press",sets:"4\u00D710 @ 12\u201315 lbs",tip:"Standing preferred now. Brace core, press straight up, lower with control. No lumbar arch."},
+          {name:"Incline DB Press",sets:"3\u00D712 @ 12 lbs",tip:"Targets upper chest. 30\u201345\u00B0 incline. Same form as flat press."},
+          {name:"Lateral Raise",sets:"3\u00D715 @ 8 lbs",tip:"Increase reps this phase. Really slow on the way down (3 sec)."},
+          {name:"Tricep Dips (assisted or bench)",sets:"3\u00D710",tip:"Hands on bench behind you, lower yourself by bending elbows to 90\u00B0. Keep hips close to the bench."},
+          {name:"Pallof Press",sets:"3\u00D712 each side",tip:"Progress the resistance. Hold the extended position for 3 sec this phase."},
+        ],
+        cooldown:"5 min upper body stretch"},
+      "Wed": { title:"Lower Body", type:"Strength", duration:"45 min", warmup:"5 min: hip circles, glute bridges, band clamshells, bodyweight squats",
+        exercises:[
+          {name:"Goblet Squat",sets:"4\u00D712 @ 20\u201325 lbs",tip:"Progressive overload \u2014 heavier than Phase 2. Keep the chest tall, control the descent."},
+          {name:"Romanian Deadlift",sets:"4\u00D710 @ 25\u201330 lbs",tip:"Increase load gradually. Feel the hamstring load \u2014 you should feel a deep stretch at the bottom."},
+          {name:"Walking Lunge",sets:"3\u00D710 each leg",tip:"Step forward into a lunge, push back up and step through. More dynamic than reverse lunge \u2014 appropriate from Phase 3 onwards."},
+          {name:"Hip Thrust (with DB on hips)",sets:"4\u00D712 @ 15\u201320 lbs",tip:"Shoulders elevated on bench or sofa. Drive hips to ceiling. Full extension at top, hold 2 sec."},
+          {name:"Cable or Band Kickback",sets:"3\u00D715 each leg",tip:"On all fours or standing. Drive heel straight back, squeeze glute hard at the top."},
+          {name:"Side Plank (modified or full)",sets:"3\u00D720 sec each side",tip:"Modified: knee down. Full: feet stacked. Keep hips lifted \u2014 don't let them sag."},
+        ],
+        cooldown:"5 min: pigeon, hamstring, hip flexor stretch"},
+      "Thu": { title:"Upper Body Pull", type:"Strength", duration:"45 min", warmup:"5 min: band pull-aparts, face pulls with band, shoulder rolls",
+        exercises:[
+          {name:"DB Bent-Over Row",sets:"4\u00D710 @ 20\u201325 lbs",tip:"Hinge to 45\u00B0, row both DBs simultaneously, elbows back. Or alternate arms for more control."},
+          {name:"Single Arm DB Row",sets:"3\u00D712 each side",tip:"Support on bench. Pull elbow straight up toward ceiling. Squeeze shoulder blade at the top."},
+          {name:"Band Lat Pull-Down (or machine)",sets:"3\u00D712",tip:"Anchor band overhead. Pull elbows down toward hips. Targets the lats \u2014 the wide back muscles."},
+          {name:"Face Pull (band)",sets:"3\u00D715",tip:"Band at face height. Pull toward your face, elbows high and wide. Critical for shoulder health and posture."},
+          {name:"DB Bicep Curl",sets:"3\u00D712 @ 10\u201312 lbs",tip:"Supinate (twist) your wrists as you curl. Don't swing \u2014 control the movement. Slow eccentric (3 sec down)."},
+          {name:"Plank (standard or modified)",sets:"3\u00D725 sec",tip:"Progress from modified (knees) to full plank this phase. Think: squeeze glutes, pull belly button toward spine gently. No holding your breath."},
+        ],
+        cooldown:"5 min: lat stretch, bicep doorway stretch, chest and shoulder stretch"},
+      "Sat": { title:"Full Body + Core", type:"Strength", duration:"40 min", warmup:"5 min dynamic warm-up",
+        exercises:[
+          {name:"Squat to Press",sets:"3\u00D710 @ 10\u201312 lbs",tip:"Combine goblet squat with an overhead press at the top. Full body, efficient, great calorie burn."},
+          {name:"DB Deadlift",sets:"3\u00D710 @ 25\u201330 lbs",tip:"Both DBs, conventional stance. Hinge, flat back, drive through heels to stand."},
+          {name:"Push-Up (full)",sets:"3\u00D710",tip:"Transition to full push-ups this phase if you haven't already. If not yet, incline push-ups at low height."},
+          {name:"Renegade Row",sets:"3\u00D78 each side",tip:"Push-up position with DBs. Row one DB, keep hips level. Incredible full body stability challenge."},
+          {name:"Dead Bug",sets:"3\u00D710 each side",tip:"Permanent core rehab feature. Slower and more controlled than Phase 1."},
+          {name:"Glute Bridge March",sets:"3\u00D710 each leg",tip:"In a glute bridge position, alternate lifting each foot 2 inches. Challenges core stability and glute endurance."},
+        ],
+        cooldown:"Full body 5 min stretch"},
+      "Tue": { title:"Peloton Power Zone", type:"Cardio", duration:"35 min", warmup:"Built into class",
+        exercises:[
+          {name:"Power Zone Ride",sets:"35 min",tip:"Choose a Power Zone class if available. If not, alternate 2 min moderate (resistance 40\u201350) with 1 min harder effort (resistance 55\u201365), seated throughout or light standing."},
+          {name:"Heart rate target",sets:"Zone 3\u20134",tip:"You should feel challenged and slightly breathless. This is where real cardiovascular change happens."},
+        ],
+        cooldown:"5 min cool-down, stretch hip flexors (tight from cycling)"},
+      "Fri": { title:"HIIT Walk Intervals", type:"Cardio", duration:"30 min", warmup:"5 min easy walk",
+        exercises:[
+          {name:"Walk/Jog Intervals",sets:"20 min of intervals",tip:"Walk 2 min at brisk pace, then jog or power walk as fast as you can for 30\u201360 sec. Repeat. This is your first real HIIT \u2014 keep impact manageable."},
+          {name:"Or Peloton HIIT",sets:"25 min class",tip:"Choose a 20\u201325 min HIIT ride on Peloton. Seated sprints are fine \u2014 standing climbs optional."},
+        ],
+        cooldown:"5 min easy walk, full stretch"},
+      "Sun": { title:"Rest + Meal Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"You're training 5x this phase \u2014 rest and recovery is not optional, it's part of the programme."}],
+        cooldown:"N/A"},
+    },
+    4: { "Mon":{title:"Heavy Upper Push",type:"Strength",duration:"50 min",warmup:"5 min: arm circles, 2 warm-up sets at 50% working weight",exercises:[{name:"Barbell or DB Bench Press",sets:"4\u00D78 @ 20\u201330 lbs",tip:"Heavier load this phase. Focus on the 3-2-1 tempo: 3 sec down, 1 sec pause, 1 sec up."},{name:"Overhead Press",sets:"4\u00D78 @ 15\u201320 lbs",tip:"Standing, heavy. Log your weights \u2014 this is where you track PRs."},{name:"Cable/Band Chest Fly",sets:"3\u00D712",tip:"Light weight, full stretch. Squeeze chest hard at the peak of contraction."},{name:"Arnold Press",sets:"3\u00D710 @ 12 lbs",tip:"Rotating press \u2014 starts with palms facing you, rotates to standard press. Hits all three deltoid heads."},{name:"Tricep Pushdown",sets:"3\u00D715 @ heavy band",tip:"Band overhead or anchored low. Full extension, hold a beat at the bottom."},{name:"Core: Pallof Press + Plank",sets:"3\u00D712 + 3\u00D735 sec",tip:"Superset these. Pallof first, then straight into plank. Efficient core work."}],cooldown:"5 min stretch \u2014 chest, tricep, shoulder"},
+      "Wed":{title:"Heavy Lower Body",type:"Strength",duration:"50 min",warmup:"5 min: hip circles, glute bridges, 2 warm-up sets of squats",exercises:[{name:"Goblet or Front Squat",sets:"4\u00D78 @ 30\u201340 lbs",tip:"This is heavy now. Depth to parallel or just below. Take 2 min rest between sets."},{name:"Romanian Deadlift",sets:"4\u00D78 @ 35\u201345 lbs",tip:"Track your deadlift weight every session. You should feel this one the next day \u2014 that's the point."},{name:"Hip Thrust (heavy)",sets:"4\u00D710 @ 25\u201335 lbs",tip:"Bar, DB or heavy band across hips. Drive hard. Record your weight."},{name:"Bulgarian Split Squat",sets:"3\u00D78 each @ 15 lbs each hand",tip:"Rear foot elevated on bench/sofa. Front leg does the work. Incredibly effective for glute and quad development."},{name:"Cable/Band Pull-Through",sets:"3\u00D715",tip:"Band between legs, hinge forward, drive hips to stand. Brilliant hip hinge pattern reinforcement."},{name:"Side Plank with Hip Dip",sets:"3\u00D710 dips each side",tip:"Add the dip to make this dynamic. Lateral core challenge."}],cooldown:"Full lower body stretch 5 min"},
+      "Thu":{title:"Upper Pull + Core",type:"Strength",duration:"45 min",warmup:"5 min: band face pulls, lat pull-down warm-up",exercises:[{name:"DB or Cable Row",sets:"4\u00D710 @ 25\u201330 lbs",tip:"Heavy rows this phase. Pull from the lats, not the arms."},{name:"Lat Pull-Down or Assisted Pull-Up",sets:"4\u00D710",tip:"Full range of motion \u2014 start with arms fully extended, pull to collarbone level."},{name:"Face Pull",sets:"4\u00D715",tip:"Never skip this. Shoulder health protector."},{name:"Hammer Curl",sets:"3\u00D712 @ 12\u201315 lbs",tip:"Neutral grip (thumbs up). Targets the brachialis \u2014 adds thickness to arms."},{name:"Reverse Curl",sets:"3\u00D712",tip:"Overhand grip curl. Strengthens the wrists and forearms."},{name:"Ab Wheel or Plank Walkout",sets:"3\u00D78",tip:"If you have an ab wheel, start cautiously \u2014 roll out only as far as you can control. Otherwise, push-up position to plank walkout."}],cooldown:"5 min back and shoulder stretch"},
+      "Sat":{title:"Full Body Superset",type:"Strength",duration:"45 min",warmup:"5 min dynamic full body",exercises:[{name:"Superset A: DB Squat + Push-Up",sets:"4\u00D710 each",tip:"Back to back with 20 sec rest between supersets only. High intensity."},{name:"Superset B: RDL + DB Row",sets:"4\u00D710 each",tip:"Hinge-focused superset. Rest 30 sec between supersets."},{name:"Superset C: Lateral Raise + Bicep Curl",sets:"3\u00D712 each",tip:"Isolation superset for shoulders and arms."},{name:"Finisher: Hip Thrust AMRAP",sets:"1\u00D7max reps",tip:"As many reps as possible in 60 sec with moderate weight. Glute burnout."}],cooldown:"Full body stretch, emphasise hips and chest"},
+      "Tue":{title:"Peloton HIIT Ride",type:"HIIT",duration:"30 min",warmup:"Built into class",exercises:[{name:"HIIT Peloton Class",sets:"20\u201330 min",tip:"Choose a 20 min HIIT class. Push hard on the sprints \u2014 resistance 60+. Recover fully between intervals."},{name:"Standing climbs",sets:"Introduced this phase",tip:"Your body is ready for standing Peloton work now. Build gradually \u2014 don't stay standing longer than 1 min initially."}],cooldown:"5 min cool-down, hip flexor stretch"},
+      "Fri":{title:"Outdoor HIIT",type:"HIIT",duration:"25 min",warmup:"5 min easy walk/jog",exercises:[{name:"Sprint Intervals",sets:"8\u00D730 sec sprint + 90 sec walk",tip:"Find a flat stretch. Sprint at 80% effort for 30 sec, walk back to recover. 8 rounds. This is serious fat burning."},{name:"Or Stair Intervals",sets:"8\u00D7up and down",tip:"Find a set of steps. Walk up fast (or run), walk down. Repeat. Harder on the glutes, lower impact than running."}],cooldown:"5 min walking cool-down + full stretch"},
+      "Sun":{title:"Rest + Prep",type:"Rest",duration:"\u2014",warmup:"N/A",exercises:[{name:"Full Rest",sets:"\u2014",tip:"Phase 4 is demanding \u2014 5 sessions plus HIIT. This rest day is not optional."}],cooldown:"N/A"},
+    },
+    5: { "Mon":{title:"Advanced Push",type:"Strength",duration:"55 min",warmup:"Full 5 min warm-up + 2 activation sets",exercises:[{name:"DB or Barbell Bench Press",sets:"5\u00D76 @ heavy",tip:"5\u00D76 is peak strength work. Long rest (2\u20133 min). Log every set."},{name:"Overhead Press",sets:"4\u00D78",tip:"Track PRs. You should be pressing significantly more than Phase 1."},{name:"Dips (assisted or full)",sets:"3\u00D710",tip:"Full dips between two chairs or on a bench. Advanced tricep and chest compound."},{name:"Cable Fly or DB Fly",sets:"3\u00D712",tip:"Full stretch and squeeze. Mind-muscle connection on the chest."},{name:"Lateral Raise",sets:"4\u00D712",tip:"Superset with front raise if time permits."},{name:"Core: Copenhagen Plank",sets:"3\u00D720 sec",tip:"Side plank with top leg on a bench. Advanced lateral core. Modified: knee on bench."}],cooldown:"Full upper body stretch"},
+      "Wed":{title:"Advanced Pull",type:"Strength",duration:"55 min",warmup:"5 min + lat activation",exercises:[{name:"Weighted Pull-Up or Lat Pull-Down",sets:"4\u00D78",tip:"Aim for unassisted pull-ups if possible by this phase. Use a band for assistance if needed."},{name:"Barbell or Heavy DB Row",sets:"4\u00D78 @ heavy",tip:"Really pull through the full range. Upper back should be doing the work."},{name:"Cable Row (close grip)",sets:"3\u00D712",tip:"Mid-back focus. Pull to the sternum, elbows tight to body."},{name:"Face Pull",sets:"4\u00D715",tip:"Never drops off \u2014 shoulder health is non-negotiable."},{name:"Preacher Curl or Concentration Curl",sets:"3\u00D712",tip:"Full peak contraction on every rep. Squeeze at the top."},{name:"Core: Dragon Flag Progression",sets:"3\u00D75",tip:"Lie on bench, hold edge behind head. Lift entire body. Start with just lowering (eccentric). Very advanced \u2014 skip if not ready, do Pallof Press instead."}],cooldown:"Full back and arm stretch"},
+      "Thu":{title:"Leg Day",type:"Strength",duration:"50 min",warmup:"5 min hip activation",exercises:[{name:"Squat (heaviest of the programme)",sets:"5\u00D75",tip:"5\u00D75 is pure strength. 3 min between sets. Record your weight every single time."},{name:"RDL",sets:"4\u00D78 @ heaviest yet",tip:"You've been building this from Phase 1. This is your peak deadlift strength week."},{name:"Hip Thrust",sets:"4\u00D710 @ heavy",tip:"Heavy and powerful. Drive through heels, squeeze glutes hard."},{name:"Walking Lunge",sets:"3\u00D712 each leg",tip:"Add DBs for load now. Long stride, controlled movement."},{name:"Leg Curl (band or machine)",sets:"3\u00D715",tip:"Lying or seated. Full range \u2014 stretch and contract the hamstring."},{name:"Calf Raise",sets:"4\u00D720",tip:"Single leg if possible. Slow on the way down (4 sec eccentric)."}],cooldown:"Full lower body stretch \u2014 pigeon, hamstring, hip flexor"},
+      "Fri":{title:"HIIT + Core",type:"HIIT",duration:"30 min",warmup:"5 min",exercises:[{name:"Burpee (modified)",sets:"3\u00D710",tip:"Step back instead of jumping if needed. Full body, high calorie burn."},{name:"Box Jump or Step-Up Pulse",sets:"3\u00D710",tip:"Step up onto a sturdy surface \u2014 fast step-ups if not ready for jumps."},{name:"Mountain Climbers",sets:"3\u00D720",tip:"Drive knees toward chest alternating. Keep hips down."},{name:"Plank with Shoulder Tap",sets:"3\u00D712 each side",tip:"Core stability and anti-rotation in one."},{name:"Bicycle Crunch (progressed)",sets:"3\u00D715 each side",tip:"By Phase 5, traditional ab work is safe if you've had pelvic floor clearance."}],cooldown:"5 min full body"},
+      "Sat":{title:"Outdoor Activity",type:"Active",duration:"60 min",warmup:"N/A",exercises:[{name:"Your Choice",sets:"60 min",tip:"Hike, bike, swim, dance class, sports \u2014 anything active and enjoyable. This is your reward for 5 sessions of hard work."}],cooldown:"Whatever you need"},
+      "Tue":{title:"Peloton Endurance",type:"Cardio",duration:"45 min",warmup:"Built in",exercises:[{name:"Endurance Ride",sets:"45 min",tip:"Steady state at moderate effort. Zone 2\u20133 (conversational but slightly breathless). This builds aerobic base and burns serious calories at this volume."},{name:"Resistance",sets:"40\u201355 throughout",tip:"Consistent resistance, consistent cadence. No big spikes \u2014 just sustained effort."}],cooldown:"Full 5 min cool-down spin + stretch"},
+      "Sun":{title:"Rest",type:"Rest",duration:"\u2014",warmup:"N/A",exercises:[{name:"Full Rest",sets:"\u2014",tip:"5 high-intensity sessions this week. Rest is when adaptation actually happens."}],cooldown:"N/A"},
+    },
+    6: { "Mon":{title:"Upper Body",type:"Strength",duration:"50 min",warmup:"5 min",exercises:[{name:"Your best push exercises",sets:"4\u00D710",tip:"At goal weight, this is maintenance. Choose your favourite push movements and keep progressive overload going."},{name:"Your best pull exercises",sets:"4\u00D710",tip:"You know what works now. Programme your own upper body day using what you've learned."},{name:"Core work",sets:"3\u00D7your choice",tip:"Maintain the habit. Plank, pallof press, dead bug \u2014 all still valuable."}],cooldown:"5 min"},
+      "Thu":{title:"Lower Body",type:"Strength",duration:"50 min",warmup:"5 min",exercises:[{name:"Squat variation",sets:"4\u00D710",tip:"Goblet, front, or barbell. Choose your favourite and keep progressing the weight."},{name:"Hinge variation",sets:"4\u00D710",tip:"RDL or hip thrust. You've built this from scratch."},{name:"Accessory work",sets:"3\u00D7your choice",tip:"Single leg work, calf raises, whatever you enjoy. This is YOUR programme now."}],cooldown:"5 min"},
+      "Sat":{title:"Full Body",type:"Strength",duration:"45 min",warmup:"5 min",exercises:[{name:"Full body compound circuit",sets:"Your choice",tip:"You've got 6 months of exercise knowledge. Design a full body session using your favourite compound movements."}],cooldown:"5 min"},
+      "Tue":{title:"Peloton Favourite",type:"Cardio",duration:"40 min",warmup:"Built in",exercises:[{name:"Your favourite Peloton class",sets:"40 min",tip:"You've earned this. Ride for enjoyment, for fitness, because you want to \u2014 not because you have to."}],cooldown:"5 min"},
+      "Fri":{title:"Outdoor Activity",type:"Cardio",duration:"45 min",warmup:"5 min",exercises:[{name:"Active fun",sets:"45 min",tip:"Anything that gets you moving and that you genuinely enjoy. The goal is a lifetime of movement."}],cooldown:"N/A"},
+      "Wed":{title:"Active Recovery",type:"Recovery",duration:"30 min",warmup:"N/A",exercises:[{name:"Yoga, walk or swim",sets:"30 min",tip:"Low-impact movement to keep the habit without overloading the body on maintenance."}],cooldown:"N/A"},
+      "Sun":{title:"Rest",type:"Rest",duration:"\u2014",warmup:"N/A",exercises:[{name:"Rest",sets:"\u2014",tip:"You reached your goal. Rest is part of the lifestyle you've built."}],cooldown:"N/A"},
+    },
+  },
+  him: {
+    1: { // Phase 1 Foundation
+      "Mon": { title:"Upper Body Push", type:"Strength", duration:"40 min", warmup:"5 min: arm circles, band pull-aparts, 1 warm-up set at 50% weight",
+        exercises:[
+          {name:"DB Bench Press",sets:"3\u00D710 @ 25\u201335 lbs",tip:"Full range \u2014 lower to chest, press to full extension. Control the descent (2 sec down). Form before load."},
+          {name:"DB Overhead Press",sets:"3\u00D710 @ 20\u201325 lbs",tip:"Stand or sit. Press straight up. Don't let your lower back arch \u2014 brace slightly."},
+          {name:"Incline DB Press",sets:"3\u00D712 @ 20 lbs",tip:"30\u201345\u00B0 angle. Targets upper chest. Good variety alongside flat press."},
+          {name:"Lateral Raise",sets:"3\u00D712 @ 10 lbs",tip:"Slow and controlled. Lift to shoulder height, 3 sec down. No swinging."},
+          {name:"Tricep Overhead Extension",sets:"3\u00D712 @ 15 lbs",tip:"Hold one DB overhead, lower behind head, extend up. Keep elbows pointing forward."},
+          {name:"Band Pull-Apart",sets:"3\u00D715",tip:"Shoulder health foundation. Do these every single session. Hold the stretched position for 1 sec."},
+        ],
+        cooldown:"5 min: chest stretch, shoulder cross-body, tricep overhead stretch"},
+      "Wed": { title:"Upper Body Pull", type:"Strength", duration:"40 min", warmup:"5 min: band face pulls, shoulder circles, light row warm-up set",
+        exercises:[
+          {name:"DB Bent-Over Row",sets:"3\u00D710 @ 30\u201340 lbs",tip:"Hinge to 45\u00B0. Pull elbows past your ribs. Squeeze shoulder blades together at the top. This builds the wide, thick back."},
+          {name:"Single Arm DB Row",sets:"3\u00D712 each side @ 30 lbs",tip:"Support with one hand on bench. Row to your hip, not your shoulder."},
+          {name:"Face Pull (band)",sets:"3\u00D715",tip:"Essential. Counteracts all the pushing. Elbows high and wide as you pull to your face."},
+          {name:"DB Bicep Curl",sets:"3\u00D712 @ 20 lbs",tip:"Supinate on the way up. Slow eccentric (3 sec down). No swinging."},
+          {name:"Hammer Curl",sets:"3\u00D712 @ 20 lbs",tip:"Neutral grip. Hits the brachialis which lies underneath the bicep \u2014 adds thickness."},
+          {name:"Band Lat Pull-Down",sets:"3\u00D712",tip:"Anchor band overhead. Pull elbows down toward your pockets. Lat activation."},
+        ],
+        cooldown:"5 min: lat stretch (arm overhead), bicep doorway stretch, shoulder stretch"},
+      "Fri": { title:"Lower Body (Knee-Safe)", type:"Strength", duration:"40 min", warmup:"5 min: leg swings, hip circles, terminal knee extensions \u00D7 15 each leg",
+        exercises:[
+          {name:"Terminal Knee Extension (TKE)",sets:"3\u00D715 each leg",tip:"Band anchored behind at knee height. Stand with band behind knee, slight squat. Straighten leg against band resistance. THE exercise for your knee pain \u2014 do these every single day. Strengthens VMO (inner quad) which stabilises the kneecap."},
+          {name:"Romanian Deadlift (RDL)",sets:"3\u00D710 @ 40\u201350 lbs",tip:"The safest lower body compound for bad knees. Pure hip hinge \u2014 minimal knee bend, massive hamstring and glute load."},
+          {name:"Glute Bridge",sets:"3\u00D715",tip:"Bodyweight or with a DB on hips. Drive through heels. Strengthen the glutes to reduce knee stress."},
+          {name:"Step-Up (controlled)",sets:"3\u00D710 each leg",tip:"Use a step or bench 8\u201312 inches high. Step up slowly, control the way down. No pain? Progress the height."},
+          {name:"Wall Sit",sets:"3\u00D730 sec",tip:"Back flat on wall, knees at 90\u00B0. Hold. Builds quad endurance without joint compression. Reduce to 20\u00B0 angle if knee pain \u2014 gradually increase over weeks."},
+          {name:"Calf Raise",sets:"3\u00D720",tip:"Standing, both legs. Rise up on toes slowly, lower slowly. Strong calves reduce knee load."},
+        ],
+        cooldown:"5 min: quad stretch (standing), hamstring stretch (seated), calf stretch (wall)"},
+      "Sat": { title:"Easy Peloton", type:"Cardio", duration:"20 min", warmup:"Built in",
+        exercises:[
+          {name:"Seated Easy Ride",sets:"20 min",tip:"Resistance no higher than 30. Seated only. This is active recovery \u2014 keeps blood flowing to your knees without stress."},
+          {name:"Cadence target",sets:"85\u201395 RPM",tip:"High cadence, low resistance is easier on the knees than low cadence, high resistance."},
+        ],
+        cooldown:"5 min spin, then TKEs \u00D7 15 each leg (do these post-Peloton too)"},
+      "Tue": { title:"Rest / Light Walk", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Rest or 20 min light walk",sets:"Optional",tip:"If knees feel good, a gentle 20 min walk helps recovery. If sore, full rest. Listen to the knee \u2014 it will tell you."}],
+        cooldown:"TKEs \u00D7 15 each leg, standing quad stretch"},
+      "Thu": { title:"Rest / TKEs + Stretch", type:"Rest", duration:"20 min", warmup:"N/A",
+        exercises:[
+          {name:"TKEs",sets:"3\u00D715 each leg",tip:"Even on rest days. This is rehab, not just training."},
+          {name:"Full body stretch",sets:"10 min",tip:"Quad, hamstring, hip flexor, calf, chest, back. Especially the hip flexors \u2014 tight hip flexors increase knee load significantly."},
+        ],
+        cooldown:"N/A \u2014 this is the cooldown"},
+      "Sun": { title:"Rest + Meal Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"3 sessions per week is the right starting dose. Your body adapts between sessions, not during them."}],
+        cooldown:"N/A"},
+    },
+    2: { // Phase 2 Progressive Overload
+      "Mon": { title:"Upper Push \u2014 Heavier", type:"Strength", duration:"45 min", warmup:"5 min + 2 warm-up sets",
+        exercises:[
+          {name:"DB Bench Press",sets:"4\u00D78 @ 35\u201345 lbs",tip:"Heavier than Phase 1. Add 5 lbs when you can complete all sets with good form. This is progressive overload."},
+          {name:"Overhead Press",sets:"4\u00D78 @ 25\u201330 lbs",tip:"Standing. Log every session \u2014 you should be adding weight every 1\u20132 sessions."},
+          {name:"Dips (bench or assisted)",sets:"3\u00D710",tip:"Hands on bench behind you. Lower until elbows hit 90\u00B0. Excellent tricep and chest compound."},
+          {name:"Cable/Band Chest Fly",sets:"3\u00D712",tip:"Light weight, full stretch. Feel the pec stretch at the bottom."},
+          {name:"Skull Crusher",sets:"3\u00D712 @ 20 lbs",tip:"Lying, lower DBs toward forehead, extend up. Tricep isolation."},
+          {name:"Face Pull",sets:"3\u00D715",tip:"Every session, forever."},
+        ],
+        cooldown:"5 min upper body stretch"},
+      "Tue": { title:"Lower Body \u2014 Progressive", type:"Strength", duration:"45 min", warmup:"5 min + TKEs \u00D7 15",
+        exercises:[
+          {name:"TKE",sets:"2\u00D715 each (warm-up)",tip:"Always first in the session. Your knee insurance policy."},
+          {name:"Goblet Squat",sets:"4\u00D710 @ 25\u201335 lbs",tip:"Introducing squats this phase if knees allow. Goblet position keeps torso upright \u2014 much kinder on the knee joint. Stop if you feel knee pain \u2014 return to step-ups."},
+          {name:"Romanian Deadlift",sets:"4\u00D710 @ 55\u201365 lbs",tip:"Progressive overload \u2014 heavier than Phase 1. Your posterior chain should be significantly stronger now."},
+          {name:"Hip Thrust",sets:"4\u00D712 @ 25\u201335 lbs",tip:"DB or barbell on hips. Strong glutes = less knee strain. This is the lift that will fix your knees long-term."},
+          {name:"Step-Up (higher surface)",sets:"3\u00D710 each",tip:"Increase box height from Phase 1 if comfortable. Add a DB in each hand for extra load."},
+          {name:"Leg Curl (band)",sets:"3\u00D715",tip:"Prone or standing. Hamstring strength is crucial for knee stability."},
+        ],
+        cooldown:"5 min: quad, hamstring, hip flexor stretch"},
+      "Thu": { title:"Upper Pull \u2014 Heavier", type:"Strength", duration:"45 min", warmup:"5 min face pulls, lat activation",
+        exercises:[
+          {name:"Heavy DB Row",sets:"4\u00D78 @ 40\u201350 lbs",tip:"Heavy rows are your back-builder. Really drive the elbow back hard."},
+          {name:"Lat Pull-Down",sets:"4\u00D710",tip:"Full range. Start with arms overhead, pull to upper chest. Squeeze lats at bottom."},
+          {name:"Seated Cable Row",sets:"3\u00D712",tip:"Mid-back focus. Chest tall, pull to sternum."},
+          {name:"Preacher Curl",sets:"3\u00D712 @ 25 lbs",tip:"Isolates the bicep peak. Full range, slow eccentric."},
+          {name:"Hammer Curl",sets:"3\u00D712 @ 25 lbs",tip:"Add weight from Phase 1. Brachialis builder."},
+          {name:"Rear Delt Fly",sets:"3\u00D715 @ 10 lbs",tip:"Hinge forward, raise DBs out to sides. Posture and shoulder health."},
+        ],
+        cooldown:"5 min back and arm stretch"},
+      "Fri": { title:"Full Body Hypertrophy", type:"Strength", duration:"50 min", warmup:"5 min full body dynamic",
+        exercises:[
+          {name:"DB Squat or Goblet Squat",sets:"4\u00D710",tip:"Volume-focused \u2014 moderate weight, higher reps. Hypertrophy range."},
+          {name:"DB Bench Press",sets:"4\u00D710",tip:"Same pattern \u2014 hypertrophy weight (70% of max)."},
+          {name:"RDL",sets:"4\u00D710",tip:"Full session of hypertrophy-range compound lifts."},
+          {name:"DB Row",sets:"4\u00D710 each",tip:"Every muscle group hit this session."},
+          {name:"Overhead Press",sets:"3\u00D712",tip:"Slightly lighter, higher reps to finish the shoulders."},
+          {name:"TKEs",sets:"2\u00D715 each",tip:"End every lower-body day with TKEs."},
+        ],
+        cooldown:"Full body stretch"},
+      "Sat": { title:"Easy Peloton or Walk", type:"Cardio", duration:"25 min", warmup:"Built in",
+        exercises:[
+          {name:"Easy Peloton or brisk walk",sets:"25 min",tip:"Active recovery. High cadence, low resistance if Peloton. Keeps the legs moving without loading the knee."},
+        ],
+        cooldown:"TKEs + stretch"},
+      "Wed": { title:"Active Rest + TKEs", type:"Rest", duration:"20 min", warmup:"N/A",
+        exercises:[{name:"TKEs",sets:"3\u00D715 each",tip:"Knee rehab doesn't stop on rest days."},{name:"Hip flexor + quad stretch",sets:"2 min each",tip:"Tight hip flexors are one of the biggest contributors to knee pain \u2014 stretch them daily."}],
+        cooldown:"N/A"},
+      "Sun": { title:"Rest + Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"4 sessions this week. Muscles only grow during rest."}],
+        cooldown:"N/A"},
+    },
+    3: { // Phase 3 Hypertrophy
+      "Mon": { title:"Push Day \u2014 Volume", type:"Strength", duration:"55 min", warmup:"5 min + activation sets",
+        exercises:[
+          {name:"DB Bench Press",sets:"5\u00D710 @ 35\u201345 lbs",tip:"5 sets is hypertrophy programming. 60\u201390 sec rest only. This is where size comes from."},
+          {name:"Overhead Press",sets:"4\u00D710 @ 30\u201335 lbs",tip:"Superset with lateral raise to save time and increase intensity."},
+          {name:"Lateral Raise",sets:"4\u00D712 @ 12 lbs",tip:"Superset with OHP. Moderate weight, full range."},
+          {name:"Incline DB Press",sets:"4\u00D712 @ 25 lbs",tip:"Upper chest emphasis. Slow eccentric \u2014 3 sec down."},
+          {name:"Tricep Pushdown",sets:"4\u00D715",tip:"Heavy band or cable. Full extension on every rep."},
+          {name:"Dips",sets:"3\u00D710",tip:"Bodyweight or weighted. Add a DB between knees for extra load."},
+        ],
+        cooldown:"5 min chest and shoulder stretch"},
+      "Tue": { title:"Pull Day \u2014 Volume", type:"Strength", duration:"55 min", warmup:"5 min",
+        exercises:[
+          {name:"Pull-Up or Lat Pull-Down",sets:"5\u00D78",tip:"If you can do pull-ups, do them. Use assistance band if needed. Aim for full hang to chin over bar."},
+          {name:"Barbell or Heavy DB Row",sets:"5\u00D78 @ 50\u201360 lbs",tip:"Heavy. 5 sets. Your back should be fatigued after this."},
+          {name:"Cable Seated Row",sets:"4\u00D712",tip:"Mid-back. Keep chest tall, pull to sternum."},
+          {name:"Face Pull",sets:"4\u00D715",tip:"Still here, always here."},
+          {name:"Incline DB Curl",sets:"4\u00D712 @ 25 lbs",tip:"Lying on incline bench. Full stretch at bottom. Great bicep peak builder."},
+          {name:"Hammer Curl",sets:"3\u00D712 @ 30 lbs",tip:"Add weight. Arms should be noticeably thicker by end of Phase 3."},
+        ],
+        cooldown:"5 min back and arm stretch"},
+      "Thu": { title:"Leg Day \u2014 Volume", type:"Strength", duration:"50 min", warmup:"5 min + TKEs + warm-up sets",
+        exercises:[
+          {name:"TKE (warm-up)",sets:"2\u00D715 each",tip:"Mandatory knee warm-up."},
+          {name:"Bulgarian Split Squat",sets:"4\u00D78 each @ 20\u201325 lbs each hand",tip:"The king of knee-friendly leg training. Rear foot elevated. Front leg does all the work. Build quad and glute size without knee compression of barbell squat."},
+          {name:"RDL",sets:"4\u00D710 @ 60\u201370 lbs",tip:"Strong posterior chain. You should be lifting significantly more than Phase 1."},
+          {name:"Hip Thrust",sets:"4\u00D712 @ 45\u201355 lbs",tip:"Heavy hip thrusts. Glute size and strength."},
+          {name:"Leg Curl",sets:"4\u00D715",tip:"Full range. Slow eccentric. Hamstring hypertrophy."},
+          {name:"TKE (finisher)",sets:"2\u00D715 each",tip:"End on TKEs. Knee care, every session."},
+        ],
+        cooldown:"5 min lower body stretch"},
+      "Fri": { title:"Arms + Shoulders", type:"Strength", duration:"45 min", warmup:"5 min shoulder activation",
+        exercises:[
+          {name:"Overhead Press",sets:"4\u00D710",tip:"Still building shoulder strength."},
+          {name:"Lateral Raise Superset with Front Raise",sets:"3\u00D712 each",tip:"All three deltoid heads get hit."},
+          {name:"DB Curl",sets:"4\u00D712 @ 25\u201330 lbs",tip:"Heavy enough to challenge, light enough for full range."},
+          {name:"Preacher Curl",sets:"3\u00D710",tip:"Full bicep peak isolation."},
+          {name:"Tricep Overhead Extension",sets:"4\u00D712 @ 25 lbs",tip:"Full stretch overhead \u2014 hits the long head of the tricep."},
+          {name:"Tricep Pushdown",sets:"3\u00D715",tip:"Finisher. High reps, pump the tricep."},
+        ],
+        cooldown:"5 min arm and shoulder stretch"},
+      "Sat": { title:"Easy Peloton", type:"Cardio", duration:"25 min", warmup:"Built in",
+        exercises:[{name:"Easy seated ride",sets:"25 min",tip:"Active recovery after 4 intense sessions. Keep the legs moving, flush out lactate, protect the knees."}],
+        cooldown:"TKEs + stretch"},
+      "Wed": { title:"Active Rest", type:"Rest", duration:"20 min", warmup:"N/A",
+        exercises:[{name:"TKEs",sets:"3\u00D715",tip:"Daily habit."},{name:"Foam roll or stretch",sets:"10 min",tip:"Phase 3 volume is high \u2014 your legs and back will appreciate rolling out."}],
+        cooldown:"N/A"},
+      "Sun": { title:"Rest + Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"High volume phase \u2014 sleep and rest are as important as the training."}],
+        cooldown:"N/A"},
+    },
+    4: { // Phase 4 Peak Building
+      "Mon": { title:"Heavy Push", type:"Strength", duration:"55 min", warmup:"5 min + 2 warm-up sets",
+        exercises:[
+          {name:"DB or Barbell Bench Press",sets:"5\u00D75 @ heavy",tip:"5\u00D75 is peak strength programming. 3 min rest between sets. You should be close to your max. Track every weight."},
+          {name:"Overhead Press",sets:"4\u00D76 @ heavy",tip:"Standing, strict form. PR territory. Record it."},
+          {name:"Weighted Dips",sets:"4\u00D78",tip:"Add a dumbbell between your knees. Significant chest and tricep strength builder."},
+          {name:"Cable Fly",sets:"3\u00D712",tip:"Lighter isolation after the heavy compounds."},
+          {name:"Tricep Pushdown",sets:"4\u00D712",tip:"Heavy band. Pump the triceps at the end of the session."},
+          {name:"Lateral Raise",sets:"3\u00D715",tip:"Shoulder width and cap. End of session, moderate weight."},
+        ],
+        cooldown:"5 min stretch"},
+      "Tue": { title:"Heavy Pull", type:"Strength", duration:"55 min", warmup:"5 min + activation",
+        exercises:[
+          {name:"Weighted Pull-Up or Heavy Lat Pull-Down",sets:"5\u00D75",tip:"Add weight if you can do 10+ unweighted pull-ups. Use a dip belt or hold DB between feet."},
+          {name:"Heavy DB Row",sets:"5\u00D76 @ 55\u201365 lbs",tip:"Heaviest rows of the programme. Drive the elbow as far back as it will go."},
+          {name:"Seated Cable Row",sets:"4\u00D710",tip:"Mid-back volume work after the heavy compound."},
+          {name:"Rear Delt Fly",sets:"4\u00D715",tip:"Upper back and posterior deltoid."},
+          {name:"Heavy Barbell Curl or DB Curl",sets:"4\u00D78",tip:"Heavy and controlled. Full range."},
+          {name:"Incline Curl",sets:"3\u00D712",tip:"Peak contraction. Slow eccentric."},
+        ],
+        cooldown:"5 min"},
+      "Thu": { title:"Heavy Legs", type:"Strength", duration:"55 min", warmup:"5 min + TKEs + warm-up sets",
+        exercises:[
+          {name:"TKE (warm-up)",sets:"2\u00D715 each",tip:"Always."},
+          {name:"Goblet or Front Squat",sets:"5\u00D75 @ heaviest yet",tip:"Peak squat strength. Full depth if knees allow. 3 min rest."},
+          {name:"RDL",sets:"4\u00D78 @ heaviest",tip:"Peak hinge strength. Your hamstrings and glutes should be very strong now."},
+          {name:"Hip Thrust",sets:"4\u00D710 @ heavy",tip:"Record your hip thrust weight. It should be significantly higher than Phase 1."},
+          {name:"Bulgarian Split Squat",sets:"3\u00D78 each @ heavy",tip:"Add more weight than Phase 3."},
+          {name:"TKE + Calf Raise superset",sets:"3\u00D715 each",tip:"Finish every leg session with this superset."},
+        ],
+        cooldown:"Full lower body stretch"},
+      "Fri": { title:"Full Body Finisher", type:"Strength", duration:"50 min", warmup:"5 min",
+        exercises:[
+          {name:"Squat",sets:"4\u00D78",tip:"Moderate weight, full range. The week's final lower body stimulus."},
+          {name:"DB Row",sets:"4\u00D78 each",tip:"Heavy. Last back work of the week."},
+          {name:"Bench Press",sets:"4\u00D78",tip:"Moderate \u2014 the heavy work was Monday."},
+          {name:"RDL",sets:"3\u00D710",tip:"Moderate load. Posterior chain finish."},
+          {name:"Curl + Pushdown superset",sets:"3\u00D712 each",tip:"Arms finisher. High reps, short rest."},
+          {name:"TKEs",sets:"2\u00D715",tip:"Every session with lower body work."},
+        ],
+        cooldown:"Full body stretch"},
+      "Sat": { title:"Moderate Peloton", type:"Cardio", duration:"30 min", warmup:"Built in",
+        exercises:[{name:"Moderate Peloton ride",sets:"30 min",tip:"You're allowed to add resistance and light standing climbs here. Resistance 40\u201355. This should feel like a proper workout, not just active recovery."}],
+        cooldown:"5 min + TKEs"},
+      "Wed": { title:"Full Rest", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"Peak week rest day. Your muscles are maximally loaded this phase \u2014 protect the rest days."}],
+        cooldown:"N/A"},
+      "Sun": { title:"Rest + Prep", type:"Rest", duration:"\u2014", warmup:"N/A",
+        exercises:[{name:"Full Rest",sets:"\u2014",tip:"4 heavy sessions this week. Rest is programming, not weakness."}],
+        cooldown:"N/A"},
+    },
+  },
+};
+// \u2500\u2500\u2500 JOURNEY DATA \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+const journeys = {
+  you: {
+    name:"Your Journey", emoji:"\uD83D\uDC69", startWeight:296, goalWeight:185, height:73, age:35, gender:"female", goalType:"lose",
+    accentColor:"#67e8f9", accentDim:"rgba(103,232,249,0.12)", accentBorder:"rgba(103,232,249,0.25)",
+    phases:[
+      {id:1,name:"Foundation",weeks:"Weeks 1\u20134",emoji:"\uD83C\uDF31",subtitle:"Postpartum recovery & building the base",color:"#22c55e",milestoneWeight:286,milestoneLabel:"Reach 286 lbs (\u201310 lbs)",unlockMessage:"Core cleared for more load! Phase 2 unlocked \uD83C\uDF89",workoutDays:4,
+        focus:["Pelvic floor healing","Low-impact Peloton rides (seated only)","Daily 20\u201330 min walks","Light resistance band work","Dead bugs, bird dogs, glute bridges"],
+        avoid:["Crunches or sit-ups","Heavy lifting over 15 lbs","High-impact jumping","Standing Peloton climbs"],
+        mealNote:"2,530 kcal \u00B7 185g protein. Eat every 3\u20134 hrs to support healing.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Full Body A (bands + light DBs)",duration:"30 min"},{day:"Tue",type:"Cardio",label:"Peloton easy ride \u2014 seated only",duration:"25 min"},{day:"Wed",type:"Recovery",label:"Walk + pelvic floor breathing",duration:"30 min"},{day:"Thu",type:"Strength",label:"Full Body B (bands + light DBs)",duration:"30 min"},{day:"Fri",type:"Cardio",label:"Brisk outdoor walk",duration:"30 min"},{day:"Sat",type:"Recovery",label:"Gentle walk + mobility",duration:"20 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:2,name:"Building",weeks:"Weeks 5\u20138",emoji:"\uD83D\uDD25",subtitle:"Intensity rises, real strength begins",color:"#f59e0b",milestoneWeight:274,milestoneLabel:"Reach 274 lbs (\u201322 lbs total)",unlockMessage:"Noticeable toning! Phase 3 unlocked \uD83C\uDF89",workoutDays:4,
+        focus:["Increase dumbbell weight progressively","Add Peloton moderate climbs","Begin compound lifts (goblet squat, RDL)","Core: add pallof press, plank progressions","Aim for 8,000 steps/day"],
+        avoid:["Maximal effort lifts \u2014 still building base","Skipping warm-up","2+ rest days in a row"],
+        mealNote:"Drop to ~2,430 kcal as weight decreases. Keep protein at 185g.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Upper Body Push (DBs)",duration:"40 min"},{day:"Tue",type:"Cardio",label:"Peloton moderate ride + hills",duration:"30 min"},{day:"Wed",type:"Strength",label:"Lower Body (goblet squats, RDL)",duration:"40 min"},{day:"Thu",type:"Recovery",label:"Walk + core rehab",duration:"30 min"},{day:"Fri",type:"Strength",label:"Full Body Circuit",duration:"35 min"},{day:"Sat",type:"Cardio",label:"Longer walk or Peloton",duration:"40 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:3,name:"Momentum",weeks:"Weeks 9\u201312",emoji:"\u26A1",subtitle:"4x strength, cardio upgrade, fat burning",color:"#3b82f6",milestoneWeight:260,milestoneLabel:"Reach 260 lbs (\u201336 lbs total)",unlockMessage:"Fitness level rising fast! Phase 4 unlocked \uD83C\uDF89",workoutDays:5,
+        focus:["4x strength sessions per week","Peloton power zone rides","Progressive overload every 2 weeks","Add HIIT intervals to walks","10,000 steps/day target"],
+        avoid:["Staying in comfort zone on Peloton","Same weights as Phase 2"],
+        mealNote:"~2,380 kcal. Recalculate TDEE at your new weight. Increase carbs on strength days.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Upper Body Push",duration:"45 min"},{day:"Tue",type:"Cardio",label:"Peloton power zone ride",duration:"35 min"},{day:"Wed",type:"Strength",label:"Lower Body",duration:"45 min"},{day:"Thu",type:"Strength",label:"Upper Body Pull",duration:"45 min"},{day:"Fri",type:"Cardio",label:"HIIT walk intervals or Peloton",duration:"30 min"},{day:"Sat",type:"Strength",label:"Full Body + Core",duration:"40 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:4,name:"Acceleration",weeks:"Weeks 13\u201320",emoji:"\uD83D\uDE80",subtitle:"HIIT, heavier lifts, real transformation",color:"#ec4899",milestoneWeight:240,milestoneLabel:"Reach 240 lbs (\u201356 lbs total)",unlockMessage:"Over halfway to goal! Phase 5 unlocked \uD83C\uDF89",workoutDays:5,
+        focus:["HIIT 2x/week on Peloton","Compound lifts at challenging weights","Standing Peloton climbs now cleared","Track personal records each session","12,000 steps/day target"],
+        avoid:["Under-eating \u2014 keep protein high","Skipping rest days \u2014 recovery matters more now"],
+        mealNote:"~2,330 kcal. Re-measure every 4 weeks. Carb cycling optional.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Heavy Upper Push",duration:"50 min"},{day:"Tue",type:"HIIT",label:"Peloton HIIT ride",duration:"30 min"},{day:"Wed",type:"Strength",label:"Heavy Lower Body",duration:"50 min"},{day:"Thu",type:"Strength",label:"Upper Pull + Core",duration:"45 min"},{day:"Fri",type:"HIIT",label:"Outdoor HIIT intervals",duration:"25 min"},{day:"Sat",type:"Strength",label:"Full Body Superset",duration:"45 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:5,name:"Refinement",weeks:"Weeks 21\u201332",emoji:"\uD83D\uDC8E",subtitle:"Body recomposition, toning, final push",color:"#a855f7",milestoneWeight:210,milestoneLabel:"Reach 210 lbs (\u201386 lbs total)",unlockMessage:"Incredible progress! Final phase unlocked \uD83C\uDF89",workoutDays:5,
+        focus:["Body recomposition focus","Maintain muscle while losing final fat","Advanced Peloton classes","Introduce barbell work if desired","Focus on non-scale victories"],
+        avoid:["Obsessing over scale \u2014 measure tape too","Cutting calories below 1,800"],
+        mealNote:"~2,280 kcal. Protein stays high at 185g. Consider 1 refeed day/week.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Push Day (advanced)",duration:"55 min"},{day:"Tue",type:"Cardio",label:"Peloton endurance ride",duration:"45 min"},{day:"Wed",type:"Strength",label:"Pull Day (advanced)",duration:"55 min"},{day:"Thu",type:"Strength",label:"Leg Day",duration:"50 min"},{day:"Fri",type:"HIIT",label:"HIIT + abs circuit",duration:"30 min"},{day:"Sat",type:"Active",label:"Outdoor activity of choice",duration:"60 min"},{day:"Sun",type:"Rest",label:"Rest + prep",duration:"\u2014"}]},
+      {id:6,name:"Goal!",weeks:"Weeks 33+",emoji:"\uD83C\uDFC6",subtitle:"185 lbs \u2014 maintenance & lifelong fitness",color:"#f59e0b",milestoneWeight:185,milestoneLabel:"Reach 185 lbs \u2014 GOAL! \uD83C\uDFC6",unlockMessage:"YOU DID IT! \uD83C\uDFC6\uD83C\uDF89",workoutDays:4,
+        focus:["Shift to maintenance calories","Keep 4x workouts for fitness","Celebrate \u2014 this is your new lifestyle","Set a new performance goal"],
+        avoid:["Reverting to old habits","Stopping workouts"],
+        mealNote:"~2,830 kcal maintenance. Fuel your strong body.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Upper Body",duration:"50 min"},{day:"Tue",type:"Cardio",label:"Peloton \u2014 your favourite ride",duration:"40 min"},{day:"Wed",type:"Rest",label:"Active recovery",duration:"30 min"},{day:"Thu",type:"Strength",label:"Lower Body",duration:"50 min"},{day:"Fri",type:"Cardio",label:"Outdoor activity",duration:"45 min"},{day:"Sat",type:"Strength",label:"Full Body",duration:"45 min"},{day:"Sun",type:"Rest",label:"Rest",duration:"\u2014"}]},
+    ],
+    badges:[{id:"first5",label:"First 5 lbs",emoji:"\u2B50",weight:291},{id:"ten",label:"\u201310 lbs",emoji:"\uD83D\uDD1F",weight:286},{id:"ph2",label:"Phase 2!",emoji:"\uD83D\uDD13",weight:274},{id:"25",label:"\u201325 lbs",emoji:"\uD83D\uDCAA",weight:271},{id:"50",label:"\u201350 lbs",emoji:"\uD83D\uDD25",weight:246},{id:"half",label:"Halfway!",emoji:"\uD83C\uDFAF",weight:241},{id:"75",label:"\u201375 lbs",emoji:"\uD83D\uDE80",weight:221},{id:"100",label:"\u2013100 lbs",emoji:"\uD83D\uDCAF",weight:196},{id:"goal",label:"GOAL! \uD83C\uDFC6",emoji:"\uD83C\uDFC6",weight:185}],
+  },
+  him: {
+    name:"His Journey", emoji:"\uD83D\uDC68", startWeight:192, goalWeight:200, height:73, age:35, gender:"male", goalType:"gain",
+    accentColor:"#fbbf24", accentDim:"rgba(251,191,36,0.12)", accentBorder:"rgba(251,191,36,0.25)",
+    phases:[
+      {id:1,name:"Foundation",weeks:"Weeks 1\u20134",emoji:"\uD83C\uDF31",subtitle:"Build consistency, form, reduce knee pain",color:"#22c55e",milestoneWeight:194,milestoneLabel:"Reach 194 lbs (+2 lbs lean mass)",unlockMessage:"Knee pain reducing. Phase 2 unlocked \uD83C\uDF89",workoutDays:3,
+        focus:["3x/week \u2014 form over weight","TKEs daily for knee health","All upper body movements","Knee-safe lower: RDL, glute bridge, step-up","No deep squats until form is solid"],
+        avoid:["Going too heavy too soon","Deep squats or lunges","Skipping TKEs \u2014 they fix your knees"],
+        mealNote:"2,480 kcal \u00B7 200g protein. Eat within 30 min post-workout.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Upper Body Push",duration:"40 min"},{day:"Tue",type:"Rest",label:"Rest / light walk",duration:"\u2014"},{day:"Wed",type:"Strength",label:"Upper Body Pull",duration:"40 min"},{day:"Thu",type:"Rest",label:"Rest / TKEs + stretching",duration:"20 min"},{day:"Fri",type:"Strength",label:"Lower Body (knee-safe)",duration:"40 min"},{day:"Sat",type:"Cardio",label:"Easy Peloton (20 min seated)",duration:"20 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:2,name:"Progressive Overload",weeks:"Weeks 5\u20138",emoji:"\uD83D\uDCC8",subtitle:"Add weight every session, muscle starts showing",color:"#f59e0b",milestoneWeight:196,milestoneLabel:"Reach 196 lbs (+4 lbs lean mass)",unlockMessage:"Visible muscle development! Phase 3 unlocked \uD83C\uDF89",workoutDays:4,
+        focus:["Increase weight 2.5\u20135 lbs every 2 sessions","Add 4th workout day","Begin goblet squats if knees allow","Track all lifts in a notebook","Sleep 7\u20138 hrs \u2014 muscle grows then"],
+        avoid:["Ego lifting \u2014 controlled reps only","Skipping post-workout protein"],
+        mealNote:"2,530 kcal. Increase carbs on training days. Pre-workout meal 1\u20132 hrs before.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Upper Push (heavier)",duration:"45 min"},{day:"Tue",type:"Strength",label:"Lower Body (progressive)",duration:"45 min"},{day:"Wed",type:"Rest",label:"Active rest + TKEs",duration:"20 min"},{day:"Thu",type:"Strength",label:"Upper Pull (heavier)",duration:"45 min"},{day:"Fri",type:"Strength",label:"Full Body Hypertrophy",duration:"50 min"},{day:"Sat",type:"Cardio",label:"Easy Peloton or walk",duration:"25 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:3,name:"Hypertrophy",weeks:"Weeks 9\u201312",emoji:"\uD83D\uDCAA",subtitle:"Higher volume, more sets, real size gains",color:"#3b82f6",milestoneWeight:198,milestoneLabel:"Reach 198 lbs (+6 lbs lean mass)",unlockMessage:"Strength very noticeable. Phase 4 unlocked \uD83C\uDF89",workoutDays:4,
+        focus:["4\u20135 sets per exercise","Slow negatives (3 sec down)","Introduce supersets","Goblet + Bulgarian split squats if knees cleared","Measure arms, chest, waist \u2014 not just scale"],
+        avoid:["Rushing sets \u2014 time under tension matters","Same weight as Phase 2"],
+        mealNote:"2,580 kcal. Higher carbs around workouts. Casein protein before bed.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Push Day (volume)",duration:"55 min"},{day:"Tue",type:"Strength",label:"Pull Day (volume)",duration:"55 min"},{day:"Wed",type:"Rest",label:"Active rest",duration:"20 min"},{day:"Thu",type:"Strength",label:"Leg Day (volume)",duration:"50 min"},{day:"Fri",type:"Strength",label:"Arms + Shoulders",duration:"45 min"},{day:"Sat",type:"Cardio",label:"Peloton easy ride",duration:"25 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+      {id:4,name:"Peak Building",weeks:"Weeks 13\u201316",emoji:"\uD83C\uDFCB\uFE0F",subtitle:"Near goal \u2014 refine, peak, maintain",color:"#a855f7",milestoneWeight:200,milestoneLabel:"Reach 200 lbs \u2014 GOAL! \uD83C\uDFC6",unlockMessage:"GOAL REACHED! 200 lbs of lean muscle! \uD83C\uDFC6",workoutDays:4,
+        focus:["Maintain progressive overload","Deload week at week 15 (reduce weight 40%)","Set strength benchmarks","Consider adding barbell work","Body recomp \u2014 build muscle, trim excess fat"],
+        avoid:["Overtraining \u2014 deload is essential","Letting cardio drop to zero"],
+        mealNote:"2,630 kcal. At goal weight, shift to maintenance. Keep protein at 200g.",
+        workoutSchedule:[{day:"Mon",type:"Strength",label:"Heavy Push",duration:"55 min"},{day:"Tue",type:"Strength",label:"Heavy Pull",duration:"55 min"},{day:"Wed",type:"Rest",label:"Full rest",duration:"\u2014"},{day:"Thu",type:"Strength",label:"Heavy Legs",duration:"55 min"},{day:"Fri",type:"Strength",label:"Full Body Finisher",duration:"50 min"},{day:"Sat",type:"Cardio",label:"Peloton \u2014 moderate",duration:"30 min"},{day:"Sun",type:"Rest",label:"Full rest + meal prep",duration:"\u2014"}]},
+    ],
+    badges:[{id:"wk1",label:"First Week!",emoji:"\u2B50",weight:192},{id:"p1",label:"+1 lb",emoji:"\uD83D\uDCAA",weight:193},{id:"ph2h",label:"Phase 2!",emoji:"\uD83D\uDD13",weight:196},{id:"half",label:"Halfway!",emoji:"\uD83C\uDFAF",weight:196},{id:"p6",label:"+6 lbs",emoji:"\uD83D\uDD25",weight:198},{id:"goalh",label:"GOAL: 200!",emoji:"\uD83C\uDFC6",weight:200}],
+  },
+};
+
+function calcPhase(j,w){if(j.goalType==="lose"){for(let i=0;i<j.phases.length;i++){if(w>j.phases[i].milestoneWeight)return i;}return j.phases.length-1;}else{for(let i=0;i<j.phases.length;i++){if(w<j.phases[i].milestoneWeight)return i;}return j.phases.length-1;}}
+function recalcCals(j,w){const h=j.height*2.54,wkg=w*0.453592,a=j.age;const bmr=j.gender==="female"?10*wkg+6.25*h-5*a-161:10*wkg+6.25*h-5*a+5;const tdee=bmr*(j.goalType==="lose"?1.4:1.3);return Math.round((tdee+(j.goalType==="lose"?-500:250))/10)*10;}
+const typeColors={Strength:"#3b82f6",Cardio:"#f59e0b",Recovery:"#22c55e",Rest:"#64748b",HIIT:"#ef4444",Active:"#06b6d4"};
+const typeIcons={Strength:"\uD83C\uDFCB\uFE0F",Cardio:"\uD83D\uDEB4",Recovery:"\uD83D\uDEB6",Rest:"\uD83D\uDE34",HIIT:"\u26A1",Active:"\uD83C\uDF3F"};
+
+// \u2500\u2500\u2500 MAIN APP \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+export default function JourneyGuide() {
+  const [person,setPerson]             = useState("you");
+  const [view,setView]                 = useState("journey");
+  const [weights,setWeights]           = useState({you:296,him:192});
+  const [weightInput,setWeightInput]   = useState({you:"",him:""});
+  const [loggedWeights,setLoggedWeights] = useState({you:[{w:296,date:"Start"}],him:[{w:192,date:"Start"}]});
+  const [celebrating,setCelebrating]   = useState(null);
+  const [mealDay,setMealDay]           = useState("Monday");
+  const [mealSubView,setMealSubView]   = useState("meals");
+  const [mealChecked,setMealChecked]   = useState({});
+  const [prepDone,setPrepDone]         = useState({});
+  const [openRecipe,setOpenRecipe]     = useState(null);
+  const [shopChecked,setShopChecked]   = useState({});
+  const [shopFilter,setShopFilter]     = useState("all");
+  const [openWorkout,setOpenWorkout]   = useState(null); // {phaseId, day}
+  const [expandedEx,setExpandedEx]     = useState(null);
+  const [doneExercises,setDoneExercises] = useState({});
+
+  const j       = journeys[person];
+  const curW    = weights[person];
+  const phaseIdx = calcPhase(j,curW);
+  const phase    = j.phases[phaseIdx];
+  const rcal     = recalcCals(j,curW);
+  const accent   = j.accentColor;
+
+  const totalToGo = j.goalType==="lose" ? j.startWeight-j.goalWeight : j.goalWeight-j.startWeight;
+  const done      = j.goalType==="lose" ? j.startWeight-curW : curW-j.startWeight;
+  const ovPct     = Math.min(100,Math.max(0,Math.round((done/totalToGo)*100)));
+  const nextM     = phase.milestoneWeight;
+  const toNext    = j.goalType==="lose" ? curW-nextM : nextM-curW;
+  const phStart   = phaseIdx===0 ? j.startWeight : j.phases[phaseIdx-1].milestoneWeight;
+  const phRange   = j.goalType==="lose" ? phStart-nextM : nextM-phStart;
+  const phDone    = j.goalType==="lose" ? phStart-curW : curW-phStart;
+  const phPct     = Math.min(100,Math.max(0,Math.round((phDone/phRange)*100)));
+
+  const dayMeals  = weeklyMeals[mealDay];
+  const totC      = Object.values(dayMeals).reduce((s,m)=>s+m[person].cals,0);
+  const totP      = Object.values(dayMeals).reduce((s,m)=>s+m[person].protein,0);
+  const weekProg  = mealDays.reduce((c,d)=>c+Object.keys(weeklyMeals[d]).filter(m=>mealChecked[`${person}-${d}-${m}`]).length,0);
+  const prepProg  = Object.values(prepDone).filter(Boolean).length;
+
+  const shopTotal = Object.values(shoppingCategories).flat().length;
+  const shopDone  = Object.values(shopChecked).filter(Boolean).length;
+
+  function logWeight(){
+    const v=parseFloat(weightInput[person]);if(!v||v<50||v>600)return;
+    const prev=weights[person];setWeights(w=>({...w,[person]:v}));
+    const today=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    setLoggedWeights(l=>({...l,[person]:[...l[person],{w:v,date:today}]}));
+    setWeightInput(w=>({...w,[person]:""}));
+    const nb=j.badges.filter(b=>j.goalType==="lose"?v<=b.weight&&prev>b.weight:v>=b.weight&&prev<b.weight);
+    if(nb.length>0){setCelebrating(nb[nb.length-1]);setTimeout(()=>setCelebrating(null),4000);}
+  }
+
+  const tabs=[["journey","\uD83D\uDDFA\uFE0F Journey"],["phase","\uD83D\uDCCB Phase"],["workouts","\uD83D\uDCAA Workouts"],["meals","\uD83E\uDD57 Meals"],["timeline","\uD83D\uDCC5 Timeline"]];
+
+  // \u2500\u2500 Workout Detail Modal \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  if(openWorkout){
+    const {phaseId, day} = openWorkout;
+    const personKey = person;
+    const wb = workoutBreakdowns[personKey]?.[phaseId]?.[day];
+    if(!wb) { setOpenWorkout(null); return null; }
+    const typeC = typeColors[wb.type] || "#64748b";
+    return (
+      <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#080f08 0%,#070d18 45%,#110710 100%)",fontFamily:"Georgia,serif",color:"#f0ede8",padding:"16px 14px"}}>
+        <button onClick={()=>setOpenWorkout(null)} style={{background:"rgba(255,255,255,0.07)",border:"1px solid #1e293b",borderRadius:"10px",padding:"8px 16px",color:"#94a3b8",fontSize:"12px",cursor:"pointer",marginBottom:"14px",display:"flex",alignItems:"center",gap:"6px"}}>\u2190 Back to Workouts</button>
+        <div style={{maxWidth:"560px",margin:"0 auto"}}>
+          <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"10px"}}>
+            <span style={{fontSize:"28px"}}>{typeIcons[wb.type]||"\uD83C\uDFCB\uFE0F"}</span>
+            <div>
+              <div style={{fontSize:"10px",color:typeC,textTransform:"uppercase",letterSpacing:"3px",marginBottom:"2px"}}>{day} \u00B7 {wb.type}</div>
+              <h2 style={{margin:0,fontSize:"20px",fontWeight:"700",color:"#f0ede8"}}>{wb.title}</h2>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:"7px",marginBottom:"12px"}}>
+            {[{l:"Duration",v:wb.duration,c:"#f59e0b"},{l:"Type",v:wb.type,c:typeC},{l:"Phase",v:`Phase ${phaseId}`,c:accent}].map(s=>(
+              <div key={s.l} style={{flex:1,background:"rgba(255,255,255,0.04)",border:"1px solid #1e293b",borderRadius:"9px",padding:"7px 10px",textAlign:"center"}}>
+                <div style={{fontSize:"9px",color:"#475569",marginBottom:"1px"}}>{s.l}</div>
+                <div style={{fontSize:"11px",fontWeight:"700",color:s.c}}>{s.v}</div>
+              </div>
+            ))}
+          </div>
+          {/* Warm-up */}
+          <div style={{background:"rgba(34,197,94,0.08)",border:"1px solid rgba(34,197,94,0.2)",borderRadius:"12px",padding:"10px 13px",marginBottom:"10px"}}>
+            <div style={{fontSize:"9px",color:"#86efac",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"5px"}}>\uD83D\uDD25 Warm-Up</div>
+            <div style={{fontSize:"11px",color:"#94a3b8",lineHeight:"1.6"}}>{wb.warmup}</div>
+          </div>
+          {/* Exercises */}
+          <div style={{marginBottom:"10px"}}>
+            <div style={{fontSize:"9px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>\uD83D\uDCAA Exercises</div>
+            <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
+              {wb.exercises.map((ex,i)=>{
+                const exKey=`${person}-ph${phaseId}-${day}-${i}`;
+                const isDone=doneExercises[exKey];
+                const isOpen=expandedEx===exKey;
+                return(
+                  <div key={i} style={{background:isDone?"rgba(34,197,94,0.07)":"rgba(255,255,255,0.04)",border:`1px solid ${isDone?"rgba(34,197,94,0.3)":"#1e293b"}`,borderRadius:"11px",overflow:"hidden",transition:"all 0.2s"}}>
+                    <div style={{display:"flex",alignItems:"center",gap:"9px",padding:"10px 12px",cursor:"pointer"}} onClick={()=>setExpandedEx(isOpen?null:exKey)}>
+                      <div onClick={e=>{e.stopPropagation();setDoneExercises(p=>({...p,[exKey]:!p[exKey]}));}} style={{width:"18px",height:"18px",borderRadius:"50%",border:isDone?"none":"2px solid #334155",background:isDone?"#22c55e":"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,transition:"all 0.2s"}}>
+                        {isDone&&<span style={{fontSize:"9px"}}>\u2713</span>}
+                      </div>
+                      <div style={{flex:1}}>
+                        <div style={{fontSize:"12px",fontWeight:"700",color:isDone?"#86efac":"#f0ede8",textDecoration:isDone?"line-through":"none",opacity:isDone?0.7:1}}>{ex.name}</div>
+                        <div style={{fontSize:"10px",color:typeC,marginTop:"1px"}}>{ex.sets}</div>
+                      </div>
+                      <div style={{fontSize:"14px",color:"#475569",transform:isOpen?"rotate(90deg)":"rotate(0)",transition:"transform 0.2s",flexShrink:0}}>\u203A</div>
+                    </div>
+                    {isOpen&&(
+                      <div style={{padding:"0 12px 10px 39px",fontSize:"11px",color:"#94a3b8",lineHeight:"1.6",background:"rgba(0,0,0,0.15)"}}>
+                        \uD83D\uDCA1 {ex.tip}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          {/* Progress */}
+          {wb.exercises.length>1&&(
+            <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"10px",padding:"9px 12px",marginBottom:"10px"}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:"10px",color:"#64748b",marginBottom:"5px"}}>
+                <span>Workout progress</span>
+                <span style={{color:accent}}>{wb.exercises.filter((_,i)=>doneExercises[`${person}-ph${phaseId}-${day}-${i}`]).length}/{wb.exercises.length} done</span>
+              </div>
+              <div style={{height:"4px",background:"#1e293b",borderRadius:"99px",overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${(wb.exercises.filter((_,i)=>doneExercises[`${person}-ph${phaseId}-${day}-${i}`]).length/wb.exercises.length)*100}%`,background:`linear-gradient(90deg,${typeC},${accent})`,borderRadius:"99px",transition:"width 0.4s"}}/>
+              </div>
+            </div>
+          )}
+          {/* Cool-down */}
+          <div style={{background:"rgba(103,232,249,0.07)",border:"1px solid rgba(103,232,249,0.2)",borderRadius:"12px",padding:"10px 13px"}}>
+            <div style={{fontSize:"9px",color:"#67e8f9",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"5px"}}>\uD83E\uDDD8 Cool-Down</div>
+            <div style={{fontSize:"11px",color:"#94a3b8",lineHeight:"1.6"}}>{wb.cooldown}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if(openRecipe){
+    const r=recipes[openRecipe];
+    return (
+      <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#080f08 0%,#070d18 45%,#110710 100%)",fontFamily:"Georgia,serif",color:"#f0ede8",padding:"16px 14px"}}>
+        <button onClick={()=>setOpenRecipe(null)} style={{background:"rgba(255,255,255,0.07)",border:"1px solid #1e293b",borderRadius:"10px",padding:"8px 16px",color:"#94a3b8",fontSize:"12px",cursor:"pointer",marginBottom:"14px",display:"flex",alignItems:"center",gap:"6px"}}>
+          \u2190 Back to Meals
+        </button>
+        <div style={{maxWidth:"560px",margin:"0 auto"}}>
+          <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"6px"}}>
+            <span style={{fontSize:"30px"}}>{r.emoji}</span>
+            <div>
+              <h2 style={{margin:0,fontSize:"20px",fontWeight:"700",color:"#f0ede8"}}>{openRecipe}</h2>
+              <span style={{background:`${r.tagColor}22`,color:r.tagColor,border:`1px solid ${r.tagColor}44`,borderRadius:"99px",padding:"2px 8px",fontSize:"9px",fontWeight:"700"}}>{mealTagIcons[r.tag]} {r.tag}</span>
+            </div>
+          </div>
+
+          <div style={{display:"flex",gap:"8px",marginBottom:"12px",flexWrap:"wrap"}}>
+            {[{l:"Prep",v:r.prepTime,emoji:"\u23F1"},{l:"Cook",v:r.cookTime,emoji:"\uD83C\uDF73"},{l:"Serves",v:r.serves,emoji:"\uD83C\uDF7D"}].map(s=>(
+              <div key={s.l} style={{background:"rgba(255,255,255,0.04)",border:"1px solid #1e293b",borderRadius:"10px",padding:"8px 12px",flex:1,minWidth:"90px"}}>
+                <div style={{fontSize:"10px",color:"#475569",marginBottom:"2px"}}>{s.emoji} {s.l}</div>
+                <div style={{fontSize:"11px",fontWeight:"600",color:"#f0ede8"}}>{s.v}</div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{background:"rgba(103,232,249,0.07)",border:"1px solid rgba(103,232,249,0.2)",borderRadius:"12px",padding:"10px 14px",marginBottom:"12px",fontSize:"11px",color:"#67e8f9",lineHeight:"1.5"}}>
+            \uD83D\uDCA1 <strong>Pro tip:</strong> {r.tip}
+          </div>
+
+          <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"14px",marginBottom:"10px"}}>
+            <div style={{fontSize:"10px",color:"#86efac",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"10px"}}>\uD83D\uDCCB Ingredients</div>
+            {r.ingredients.map((ing,i)=>(
+              <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",padding:"6px 0",borderBottom:i<r.ingredients.length-1?"1px solid rgba(255,255,255,0.05)":"none"}}>
+                <span style={{fontSize:"12px",color:"#cbd5e1",flex:1}}>{ing.item}</span>
+                <span style={{fontSize:"11px",color:accent,fontWeight:"600",textAlign:"right",marginLeft:"10px",flexShrink:0}}>{ing.qty}</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"14px"}}>
+            <div style={{fontSize:"10px",color:"#f59e0b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"10px"}}>\uD83D\uDC68\u200D\uD83C\uDF73 Instructions</div>
+            {r.steps.map((step,i)=>(
+              <div key={i} style={{display:"flex",gap:"10px",marginBottom:"10px",alignItems:"flex-start"}}>
+                <div style={{width:"22px",height:"22px",borderRadius:"50%",background:`${accent}22`,border:`1px solid ${accent}44`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"10px",color:accent,fontWeight:"700",flexShrink:0,marginTop:"1px"}}>{i+1}</div>
+                <p style={{margin:0,fontSize:"12px",color:"#cbd5e1",lineHeight:"1.6",flex:1}}>{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#080f08 0%,#070d18 45%,#110710 100%)",fontFamily:"Georgia,serif",color:"#f0ede8",padding:"18px 14px",position:"relative",overflow:"hidden"}}>
+
+      <div style={{position:"fixed",top:"20%",left:"50%",transform:"translateX(-50%)",width:"600px",height:"600px",borderRadius:"50%",background:`radial-gradient(circle,${accent}06 0%,transparent 70%)`,pointerEvents:"none",transition:"all 0.6s"}} />
+
+      {celebrating&&(
+        <div onClick={()=>setCelebrating(null)} style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.88)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:"14px",cursor:"pointer"}}>
+          <div style={{fontSize:"80px"}}>{celebrating.emoji}</div>
+          <div style={{fontSize:"26px",fontWeight:"700",color:accent,textAlign:"center"}}>Milestone Reached!</div>
+          <div style={{fontSize:"17px",color:"#f0ede8",textAlign:"center"}}>{celebrating.label}</div>
+          <div style={{fontSize:"12px",color:"#64748b"}}>Tap to continue</div>
+        </div>
+      )}
+
+      {/* HEADER */}
+      <div style={{textAlign:"center",marginBottom:"16px",position:"relative",zIndex:1}}>
+        <div style={{fontSize:"9px",letterSpacing:"5px",color:accent,textTransform:"uppercase",marginBottom:"5px",opacity:0.8}}>Personalised Transformation</div>
+        <h1 style={{fontSize:"clamp(17px,5vw,32px)",fontWeight:"700",margin:"0 0 3px",background:`linear-gradient(90deg,${accent},#86efac,#c4b5fd)`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",letterSpacing:"-1px"}}>Your Journey Guide</h1>
+        <p style={{color:"#475569",fontSize:"10px",margin:"0 0 10px"}}>Gluten-free \u00B7 Postpartum safe \u00B7 Knee-friendly \u00B7 Auto-adjusting</p>
+        <div style={{display:"inline-flex",background:"rgba(255,255,255,0.04)",borderRadius:"99px",padding:"3px",gap:"3px",marginBottom:"12px",border:"1px solid #1e293b"}}>
+          {[["you","\uD83D\uDC69 Her"],["him","\uD83D\uDC68 His"]].map(([p,label])=>(
+            <button key={p} onClick={()=>setPerson(p)} style={{padding:"8px 18px",borderRadius:"99px",border:"none",background:person===p?journeys[p].accentDim:"transparent",color:person===p?journeys[p].accentColor:"#475569",fontSize:"12px",fontWeight:"700",cursor:"pointer",outline:person===p?`1.5px solid ${journeys[p].accentColor}55`:"none",transition:"all 0.3s"}}>{label}</button>
+          ))}
+        </div>
+        <div style={{maxWidth:"460px",margin:"0 auto 10px",background:j.accentDim,border:`1px solid ${j.accentBorder}`,borderRadius:"14px",padding:"12px 16px"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:"8px"}}>
+            <div><div style={{fontSize:"9px",color:"#475569",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"1px"}}>Current</div><div style={{fontSize:"24px",fontWeight:"700",color:accent,lineHeight:1}}>{curW}<span style={{fontSize:"12px",color:"#475569"}}> lbs</span></div></div>
+            <div style={{textAlign:"center"}}><div style={{fontSize:"9px",color:"#475569",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"1px"}}>Progress</div><div style={{fontSize:"24px",fontWeight:"700",color:"#86efac",lineHeight:1}}>{ovPct}<span style={{fontSize:"12px",color:"#475569"}}>%</span></div></div>
+            <div style={{textAlign:"right"}}><div style={{fontSize:"9px",color:"#475569",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"1px"}}>Goal</div><div style={{fontSize:"24px",fontWeight:"700",color:"#c4b5fd",lineHeight:1}}>{j.goalWeight}<span style={{fontSize:"12px",color:"#475569"}}> lbs</span></div></div>
+          </div>
+          <div style={{height:"6px",background:"rgba(0,0,0,0.3)",borderRadius:"99px",overflow:"hidden",marginBottom:"4px"}}>
+            <div style={{height:"100%",width:`${ovPct}%`,background:`linear-gradient(90deg,${accent},#86efac)`,borderRadius:"99px",transition:"width 0.6s ease"}} />
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:"9px",color:"#475569"}}>
+            <span>{j.startWeight} lbs</span>
+            <span style={{color:accent}}>{done>0?(j.goalType==="lose"?`\u2013${done} lbs lost`:`+${done} lbs gained`):"Just starting!"}</span>
+            <span>{j.goalWeight} lbs</span>
+          </div>
+        </div>
+        <div style={{maxWidth:"460px",margin:"0 auto 8px",display:"flex",gap:"7px"}}>
+          <input type="number" placeholder="Log today's weight (lbs)" value={weightInput[person]} onChange={e=>setWeightInput(w=>({...w,[person]:e.target.value}))} style={{flex:1,background:"rgba(255,255,255,0.05)",border:"1px solid #1e293b",borderRadius:"9px",padding:"9px 13px",color:"#f0ede8",fontSize:"12px",outline:"none"}} />
+          <button onClick={logWeight} style={{padding:"9px 15px",background:accent,color:"#000",borderRadius:"9px",border:"none",fontWeight:"700",fontSize:"12px",cursor:"pointer"}}>Log \u2713</button>
+        </div>
+        <div style={{maxWidth:"460px",margin:"0 auto 10px",background:"rgba(34,197,94,0.08)",border:"1px solid rgba(34,197,94,0.2)",borderRadius:"10px",padding:"8px 13px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <span style={{fontSize:"10px",color:"#86efac"}}>\uD83E\uDDEE Auto-calculated daily target:</span>
+          <span style={{fontSize:"13px",fontWeight:"700",color:"#86efac"}}>{rcal} kcal \u00B7 {j.goalType==="lose"?"185":"200"}g protein</span>
+        </div>
+        <div style={{display:"inline-flex",background:"rgba(255,255,255,0.04)",borderRadius:"99px",padding:"3px",gap:"3px",border:"1px solid #1e293b"}}>
+          {tabs.map(([v,label])=>(
+            <button key={v} onClick={()=>setView(v)} style={{padding:"7px 11px",borderRadius:"99px",border:"none",background:view===v?"rgba(134,239,172,0.12)":"transparent",color:view===v?"#86efac":"#475569",fontSize:"10px",fontWeight:"600",cursor:"pointer",outline:view===v?"1.5px solid rgba(134,239,172,0.35)":"none",transition:"all 0.2s"}}>{label}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* \u2500\u2500 JOURNEY \u2500\u2500 */}
+      {view==="journey"&&(
+        <div style={{maxWidth:"560px",margin:"0 auto",position:"relative",zIndex:1}}>
+          <div style={{background:`${phase.color}12`,border:`1px solid ${phase.color}30`,borderRadius:"18px",padding:"16px",marginBottom:"12px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:"10px"}}>
+              <div>
+                <div style={{fontSize:"9px",color:phase.color,textTransform:"uppercase",letterSpacing:"3px",marginBottom:"2px"}}>Current Phase</div>
+                <div style={{fontSize:"19px",fontWeight:"700",color:"#f0ede8"}}>{phase.emoji} Phase {phase.id}: {phase.name}</div>
+                <div style={{fontSize:"11px",color:"#64748b",marginTop:"2px"}}>{phase.weeks} \u00B7 {phase.subtitle}</div>
+              </div>
+              <div style={{background:`${phase.color}20`,borderRadius:"10px",padding:"7px 10px",textAlign:"center",flexShrink:0}}>
+                <div style={{fontSize:"16px",fontWeight:"700",color:phase.color}}>{phPct}%</div>
+                <div style={{fontSize:"8px",color:"#475569"}}>phase done</div>
+              </div>
+            </div>
+            <div style={{marginBottom:"7px"}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:"9px",color:"#475569",marginBottom:"3px"}}>
+                <span>Phase start</span><span style={{color:phase.color}}>{Math.max(0,toNext).toFixed(0)} lbs to milestone</span><span>{phase.milestoneLabel}</span>
+              </div>
+              <div style={{height:"5px",background:"rgba(0,0,0,0.3)",borderRadius:"99px",overflow:"hidden"}}><div style={{height:"100%",width:`${phPct}%`,background:phase.color,borderRadius:"99px",transition:"width 0.6s"}} /></div>
+            </div>
+            <div style={{fontSize:"10px",color:"#86efac",background:"rgba(34,197,94,0.1)",borderRadius:"7px",padding:"5px 9px"}}>\uD83C\uDFAF Next milestone: {phase.milestoneLabel}</div>
+          </div>
+          <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"12px",marginBottom:"12px"}}>
+            <div style={{fontSize:"9px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>\uD83C\uDFC5 Badges</div>
+            <div style={{display:"flex",gap:"6px",flexWrap:"wrap"}}>
+              {j.badges.map(b=>{const earned=j.goalType==="lose"?curW<=b.weight:curW>=b.weight;return(<div key={b.id} style={{background:earned?`${accent}15`:"rgba(255,255,255,0.03)",border:`1px solid ${earned?accent+"40":"#1e293b"}`,borderRadius:"9px",padding:"6px 8px",textAlign:"center",opacity:earned?1:0.3,minWidth:"58px"}}><div style={{fontSize:"17px"}}>{b.emoji}</div><div style={{fontSize:"8px",color:earned?accent:"#475569",marginTop:"2px",lineHeight:"1.3"}}>{b.label}</div></div>);})}</div>
+          </div>
+          {loggedWeights[person].length>1&&(
+            <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"12px"}}>
+              <div style={{fontSize:"9px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>\uD83D\uDCCA Weight Log</div>
+              <div style={{display:"flex",gap:"6px",flexWrap:"wrap"}}>
+                {loggedWeights[person].map((e,i)=>{const prev=i>0?loggedWeights[person][i-1].w:e.w;const ch=e.w-prev;const good=(j.goalType==="lose"&&ch<=0)||(j.goalType==="gain"&&ch>=0);return(<div key={i} style={{background:"rgba(0,0,0,0.2)",borderRadius:"7px",padding:"6px 8px",textAlign:"center",minWidth:"52px"}}><div style={{fontSize:"12px",fontWeight:"700",color:"#f0ede8"}}>{e.w}</div><div style={{fontSize:"8px",color:"#475569"}}>{e.date}</div>{i>0&&<div style={{fontSize:"8px",color:good?"#22c55e":"#ef4444",marginTop:"1px"}}>{ch>0?"+":""}{ch.toFixed(1)}</div>}</div>);})}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* \u2500\u2500 PHASE \u2500\u2500 */}
+      {view==="phase"&&(
+        <div style={{maxWidth:"560px",margin:"0 auto",position:"relative",zIndex:1}}>
+          <div style={{display:"flex",gap:"5px",marginBottom:"12px",overflowX:"auto",paddingBottom:"4px"}}>
+            {j.phases.map((p,i)=>{const unlk=j.goalType==="lose"?(i===0||curW<=j.phases[i-1].milestoneWeight):(i===0||curW>=j.phases[i-1].milestoneWeight);const cur=i===phaseIdx;return(<div key={p.id} style={{flexShrink:0,background:cur?`${p.color}20`:"rgba(255,255,255,0.03)",border:`1px solid ${cur?p.color+"50":"#1e293b"}`,borderRadius:"11px",padding:"7px 10px",textAlign:"center",opacity:unlk?1:0.4,minWidth:"72px"}}><div style={{fontSize:"15px"}}>{unlk?p.emoji:"\uD83D\uDD12"}</div><div style={{fontSize:"8px",color:cur?p.color:"#475569",fontWeight:cur?"700":"400",marginTop:"2px"}}>Ph {p.id}: {p.name}</div>{cur&&<div style={{fontSize:"7px",color:p.color,marginTop:"1px"}}>CURRENT</div>}</div>);})}
+          </div>
+          <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"13px",marginBottom:"9px"}}>
+            <div style={{fontSize:"10px",color:"#86efac",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>\u2705 Phase Focus</div>
+            {phase.focus.map((f,i)=>(<div key={i} style={{display:"flex",gap:"7px",marginBottom:"5px",fontSize:"11px",color:"#cbd5e1"}}><span style={{color:phase.color,flexShrink:0}}>\u2192</span><span>{f}</span></div>))}
+          </div>
+          <div style={{background:"rgba(239,68,68,0.06)",border:"1px solid rgba(239,68,68,0.2)",borderRadius:"14px",padding:"13px",marginBottom:"9px"}}>
+            <div style={{fontSize:"10px",color:"#ef4444",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>\u26A0\uFE0F Avoid</div>
+            {phase.avoid.map((a,i)=>(<div key={i} style={{display:"flex",gap:"7px",marginBottom:"5px",fontSize:"11px",color:"#cbd5e1"}}><span style={{color:"#ef4444",flexShrink:0}}>\u2715</span><span>{a}</span></div>))}
+          </div>
+          <div style={{background:"rgba(34,197,94,0.07)",border:"1px solid rgba(34,197,94,0.2)",borderRadius:"14px",padding:"13px",marginBottom:"9px"}}>
+            <div style={{fontSize:"10px",color:"#86efac",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"7px"}}>\uD83E\uDD57 Nutrition</div>
+            <div style={{fontSize:"11px",color:"#94a3b8",lineHeight:"1.6",marginBottom:"8px"}}>{phase.mealNote}</div>
+            <div style={{display:"flex",gap:"7px"}}>
+              {[{l:"Calories",v:`${rcal}`,c:"#f59e0b",u:"kcal/day"},{l:"Protein",v:j.goalType==="lose"?"185g":"200g",c:"#22c55e",u:"per day"},{l:"Workouts",v:`${phase.workoutDays}x`,c:accent,u:"per week"}].map(s=>(<div key={s.l} style={{flex:1,background:"rgba(0,0,0,0.2)",borderRadius:"7px",padding:"7px",textAlign:"center"}}><div style={{fontSize:"14px",fontWeight:"700",color:s.c}}>{s.v}</div><div style={{fontSize:"8px",color:"#475569",textTransform:"uppercase"}}>{s.u}</div></div>))}
+            </div>
+          </div>
+          <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"14px",padding:"13px"}}>
+            <div style={{fontSize:"10px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"9px"}}>\uD83D\uDCC5 Weekly Schedule</div>
+            <div style={{display:"flex",flexDirection:"column",gap:"5px"}}>
+              {phase.workoutSchedule.map((d,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:"8px",background:"rgba(0,0,0,0.15)",borderRadius:"8px",padding:"7px 10px"}}><div style={{width:"28px",fontSize:"10px",fontWeight:"700",color:accent,flexShrink:0}}>{d.day}</div><div style={{width:"16px",fontSize:"11px",flexShrink:0}}>{typeIcons[d.type]||"\u2022"}</div><div style={{flex:1}}><div style={{fontSize:"11px",color:"#f0ede8",fontWeight:"500"}}>{d.label}</div><div style={{fontSize:"9px",color:"#475569"}}>{d.type} \u00B7 {d.duration}</div></div><div style={{fontSize:"9px",color:typeColors[d.type]||"#64748b",background:`${typeColors[d.type]||"#64748b"}18`,borderRadius:"99px",padding:"2px 6px",flexShrink:0}}>{d.duration}</div></div>))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* \u2500\u2500 WORKOUTS \u2500\u2500 */}
+      {view==="workouts"&&(
+        <div style={{maxWidth:"560px",margin:"0 auto",position:"relative",zIndex:1}}>
+          <div style={{fontSize:"11px",color:"#64748b",textAlign:"center",marginBottom:"4px"}}>
+            {person==="you"?"\uD83D\uDC69 Your":"\uD83D\uDC68 His"} workouts for Phase {phase.id}: {phase.name}
+          </div>
+          <div style={{fontSize:"10px",color:"#475569",textAlign:"center",marginBottom:"14px"}}>Tap any day to see the full exercise breakdown</div>
+
+          {/* Phase selector */}
+          <div style={{display:"flex",gap:"5px",marginBottom:"14px",overflowX:"auto",paddingBottom:"4px"}}>
+            {j.phases.map((p,i)=>{const unlk=j.goalType==="lose"?(i===0||curW<=j.phases[i-1].milestoneWeight):(i===0||curW>=j.phases[i-1].milestoneWeight);const cur=i===phaseIdx;return(<div key={p.id} style={{flexShrink:0,background:cur?`${p.color}20`:"rgba(255,255,255,0.03)",border:`1px solid ${cur?p.color+"50":"#1e293b"}`,borderRadius:"11px",padding:"6px 10px",textAlign:"center",opacity:unlk?1:0.4,minWidth:"68px"}}><div style={{fontSize:"14px"}}>{unlk?p.emoji:"\uD83D\uDD12"}</div><div style={{fontSize:"8px",color:cur?p.color:"#475569",fontWeight:cur?"700":"400",marginTop:"1px"}}>Ph {p.id}</div>{cur&&<div style={{fontSize:"7px",color:p.color}}>CURRENT</div>}</div>);})}
+          </div>
+
+          {/* Day cards */}
+          <div style={{display:"flex",flexDirection:"column",gap:"7px"}}>
+            {phase.workoutSchedule.map((d,i)=>{
+              const wb = workoutBreakdowns[person]?.[phase.id]?.[d.day];
+              const hasDetail = !!wb;
+              const typeC = typeColors[d.type]||"#64748b";
+              const exDoneCount = wb ? wb.exercises.filter((_,ei)=>doneExercises[`${person}-ph${phase.id}-${d.day}-${ei}`]).length : 0;
+              const exTotal = wb ? wb.exercises.length : 0;
+              return (
+                <div key={i} onClick={()=>hasDetail&&setOpenWorkout({phaseId:phase.id,day:d.day})}
+                  style={{background:"rgba(255,255,255,0.04)",border:`1px solid ${hasDetail?"#1e3a2e":"#1e293b"}`,borderRadius:"13px",padding:"12px 14px",cursor:hasDetail?"pointer":"default",transition:"all 0.2s",display:"flex",gap:"11px",alignItems:"center"}}>
+                  <div style={{width:"38px",height:"38px",borderRadius:"10px",background:`${typeC}18`,border:`1px solid ${typeC}33`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"18px",flexShrink:0}}>
+                    {typeIcons[d.type]||"\u2022"}
+                  </div>
+                  <div style={{flex:1}}>
+                    <div style={{display:"flex",alignItems:"center",gap:"6px",marginBottom:"2px"}}>
+                      <span style={{fontSize:"11px",fontWeight:"700",color:accent}}>{d.day}</span>
+                      <span style={{fontSize:"10px",color:typeC,background:`${typeC}18`,borderRadius:"99px",padding:"1px 6px"}}>{d.type}</span>
+                    </div>
+                    <div style={{fontSize:"13px",fontWeight:"700",color:"#f0ede8",marginBottom:"2px"}}>{d.label}</div>
+                    <div style={{display:"flex",gap:"8px",alignItems:"center"}}>
+                      <span style={{fontSize:"10px",color:"#475569"}}>\u23F1 {d.duration}</span>
+                      {hasDetail&&exTotal>0&&exDoneCount>0&&(
+                        <span style={{fontSize:"9px",color:"#22c55e"}}>\u2713 {exDoneCount}/{exTotal} done</span>
+                      )}
+                      {hasDetail&&<span style={{fontSize:"9px",color:"#22c55e",marginLeft:"auto"}}>{exTotal} exercises \u2192</span>}
+                      {!hasDetail&&<span style={{fontSize:"9px",color:"#334155",marginLeft:"auto"}}>Rest day</span>}
+                    </div>
+                  </div>
+                  {hasDetail&&<div style={{color:"#475569",fontSize:"18px",flexShrink:0}}>\u203A</div>}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Phase notes */}
+          <div style={{background:`${phase.color}0d`,border:`1px solid ${phase.color}28`,borderRadius:"12px",padding:"11px 14px",marginTop:"12px"}}>
+            <div style={{fontSize:"9px",color:phase.color,textTransform:"uppercase",letterSpacing:"2px",marginBottom:"6px"}}>\uD83D\uDCCB Phase {phase.id} Training Notes</div>
+            {phase.focus.map((f,i)=>(<div key={i} style={{display:"flex",gap:"6px",marginBottom:"4px",fontSize:"10px",color:"#94a3b8"}}><span style={{color:phase.color,flexShrink:0}}>\u2192</span><span>{f}</span></div>))}
+          </div>
+
+          {/* Safety reminders */}
+          {person==="you"&&(
+            <div style={{background:"rgba(239,68,68,0.06)",border:"1px solid rgba(239,68,68,0.15)",borderRadius:"12px",padding:"11px 14px",marginTop:"8px"}}>
+              <div style={{fontSize:"9px",color:"#ef4444",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"6px"}}>\u26A0\uFE0F Always Avoid</div>
+              {phase.avoid.map((a,i)=>(<div key={i} style={{display:"flex",gap:"6px",marginBottom:"4px",fontSize:"10px",color:"#94a3b8"}}><span style={{color:"#ef4444",flexShrink:0}}>\u2715</span><span>{a}</span></div>))}
+            </div>
+          )}
+          {person==="him"&&(
+            <div style={{background:"rgba(251,191,36,0.06)",border:"1px solid rgba(251,191,36,0.15)",borderRadius:"12px",padding:"11px 14px",marginTop:"8px"}}>
+              <div style={{fontSize:"9px",color:"#fbbf24",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"6px"}}>\uD83E\uDDB5 Knee Care This Phase</div>
+              {phase.avoid.map((a,i)=>(<div key={i} style={{display:"flex",gap:"6px",marginBottom:"4px",fontSize:"10px",color:"#94a3b8"}}><span style={{color:"#fbbf24",flexShrink:0}}>\u2192</span><span>{a}</span></div>))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* \u2500\u2500 MEALS \u2500\u2500 */}
+      {view==="meals"&&(
+        <div style={{maxWidth:"560px",margin:"0 auto",position:"relative",zIndex:1}}>
+          <div style={{display:"flex",gap:"5px",marginBottom:"12px",justifyContent:"center",flexWrap:"wrap"}}>
+            {[["meals","\uD83E\uDD57 Meals"],["recipes","\uD83D\uDC68\u200D\uD83C\uDF73 Recipes"],["shopping","\uD83D\uDED2 Shopping"],["prep","\uD83E\uDD61 Prep Guide"]].map(([v,label])=>(
+              <button key={v} onClick={()=>setMealSubView(v)} style={{padding:"7px 14px",borderRadius:"99px",border:"none",background:mealSubView===v?`${accent}18`:"rgba(255,255,255,0.04)",color:mealSubView===v?accent:"#475569",fontSize:"11px",fontWeight:"600",cursor:"pointer",outline:mealSubView===v?`1.5px solid ${accent}55`:"1px solid #1e293b",transition:"all 0.2s"}}>{label}</button>
+            ))}
+          </div>
+
+          {/* MEALS SUB-VIEW */}
+          {mealSubView==="meals"&&(
+            <>
+              <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid #1e293b",borderRadius:"12px",padding:"12px 14px",marginBottom:"10px"}}>
+                <div style={{fontSize:"9px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"8px"}}>Today's Targets \u2014 {person==="you"?"\uD83D\uDC69 Her":"\uD83D\uDC68 His"} Plan</div>
+                {[{label:"Calories",val:totC,target:rcal,pct:Math.round((totC/rcal)*100),color:"#f59e0b",unit:"kcal"},{label:"Protein",val:totP,target:j.goalType==="lose"?185:200,pct:Math.round((totP/(j.goalType==="lose"?185:200))*100),color:"#22c55e",unit:"g"}].map(s=>(
+                  <div key={s.label} style={{marginBottom:"7px"}}>
+                    <div style={{display:"flex",justifyContent:"space-between",fontSize:"10px",marginBottom:"2px"}}><span style={{color:s.color,fontWeight:"600"}}>{s.label}</span><span style={{color:"#64748b"}}>{s.val}{s.unit} / {s.target}{s.unit} <span style={{color:s.pct>=90&&s.pct<=110?"#22c55e":"#94a3b8"}}>({s.pct}%)</span></span></div>
+                    <div style={{height:"4px",background:"#1e293b",borderRadius:"99px",overflow:"hidden"}}><div style={{height:"100%",width:`${Math.min(s.pct,100)}%`,background:s.color,borderRadius:"99px",transition:"width 0.4s"}} /></div>
+                  </div>
+                ))}
+                <div style={{display:"flex",justifyContent:"space-between",fontSize:"9px",color:"#475569",marginTop:"3px"}}><span>Week: {weekProg}/28 meals logged</span><span style={{color:accent}}>Phase {phase.id}: {phase.name}</span></div>
+              </div>
+              <div style={{display:"flex",gap:"4px",marginBottom:"10px",justifyContent:"center",flexWrap:"wrap"}}>
+                {mealDays.map(day=>{const dl=Object.keys(weeklyMeals[day]).filter(m=>mealChecked[`${person}-${day}-${m}`]).length;const isA=mealDay===day;return(<button key={day} onClick={()=>setMealDay(day)} style={{padding:"5px 10px",borderRadius:"99px",border:isA?`1.5px solid ${accent}`:"1.5px solid #1e293b",background:isA?`${accent}18`:"rgba(255,255,255,0.03)",color:isA?accent:"#64748b",fontSize:"10px",fontWeight:"600",cursor:"pointer",position:"relative",transition:"all 0.2s"}}>{day.slice(0,3)}{dl>0&&<span style={{position:"absolute",top:"-4px",right:"-4px",background:"#22c55e",borderRadius:"99px",width:"12px",height:"12px",fontSize:"7px",display:"flex",alignItems:"center",justifyContent:"center",color:"#000",fontWeight:"700"}}>{dl}</span>}</button>);})}</div>
+              <div style={{display:"flex",flexDirection:"column",gap:"8px"}}>
+                {Object.entries(dayMeals).map(([mt,meal])=>{const key=`${person}-${mealDay}-${mt}`;const chkd=mealChecked[key];const pd=meal[person];const isBatch=meal.tag==="Batch Cook"||meal.tag==="Meal Prep";return(
+                  <div key={mt} style={{background:chkd?"rgba(34,197,94,0.07)":isBatch?"rgba(147,51,234,0.05)":"rgba(255,255,255,0.03)",border:chkd?"1px solid rgba(34,197,94,0.3)":isBatch?"1px solid rgba(147,51,234,0.2)":"1px solid #1e293b",borderRadius:"13px",padding:"11px 13px",transition:"all 0.2s"}}>
+                    <div style={{display:"flex",gap:"9px",alignItems:"flex-start"}}>
+                      <div onClick={()=>setMealChecked(p=>({...p,[key]:!p[key]}))} style={{width:"19px",height:"19px",borderRadius:"50%",border:chkd?"none":"2px solid #334155",background:chkd?"#22c55e":"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:"2px",cursor:"pointer",transition:"all 0.2s"}}>{chkd&&<span style={{fontSize:"10px"}}>\u2713</span>}</div>
+                      <div style={{flex:1}}>
+                        <div style={{display:"flex",alignItems:"center",gap:"4px",marginBottom:"2px",flexWrap:"wrap"}}>
+                          <span style={{fontSize:"12px"}}>{mealTypeIcons[mt]}</span>
+                          <span style={{fontSize:"8px",textTransform:"uppercase",letterSpacing:"2px",color:"#64748b"}}>{mt}</span>
+                          <span style={{background:`${mealTagColors[meal.tag]}22`,color:mealTagColors[meal.tag],border:`1px solid ${mealTagColors[meal.tag]}44`,borderRadius:"99px",padding:"1px 5px",fontSize:"8px",fontWeight:"600"}}>{mealTagIcons[meal.tag]} {meal.tag}</span>
+                        </div>
+                        <div style={{fontSize:"13px",fontWeight:"700",color:chkd?"#86efac":"#f0ede8",marginBottom:"4px",textDecoration:chkd?"line-through":"none",opacity:chkd?0.6:1}}>{meal.name}</div>
+                        <div style={{background:`${accent}10`,border:`1px solid ${accent}25`,borderRadius:"6px",padding:"5px 8px",marginBottom:"4px"}}>
+                          <div style={{fontSize:"8px",color:accent,fontWeight:"700",textTransform:"uppercase",letterSpacing:"1px",marginBottom:"2px"}}>{person==="you"?"\uD83D\uDC69 Your portion":"\uD83D\uDC68 His portion"}</div>
+                          <div style={{fontSize:"10px",color:"#cbd5e1",lineHeight:"1.5"}}>{pd.portion}</div>
+                        </div>
+                        {meal.prepNote&&<div style={{fontSize:"9px",color:"#a78bfa",background:"rgba(147,51,234,0.1)",borderRadius:"4px",padding:"2px 6px",display:"inline-block",marginBottom:"4px"}}>\uD83D\uDCE6 {meal.prepNote}</div>}
+                        <div style={{display:"flex",gap:"8px",alignItems:"center"}}>
+                          <span style={{fontSize:"9px",color:"#f59e0b"}}>\uD83D\uDD25 {pd.cals} kcal</span>
+                          <span style={{fontSize:"9px",color:"#22c55e"}}>\uD83D\uDCAA {pd.protein}g protein</span>
+                          {meal.recipeKey&&<button onClick={()=>setOpenRecipe(meal.recipeKey)} style={{marginLeft:"auto",fontSize:"9px",color:accent,background:`${accent}15`,border:`1px solid ${accent}33`,borderRadius:"99px",padding:"2px 8px",cursor:"pointer"}}>View Recipe \u2192</button>}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );})}
+              </div>
+              <div style={{margin:"10px auto 0",display:"flex",gap:"5px",flexWrap:"wrap",justifyContent:"center"}}>
+                {Object.entries(mealTagColors).map(([tag,color])=>(<span key={tag} style={{fontSize:"8px",color,background:`${color}18`,border:`1px solid ${color}33`,borderRadius:"99px",padding:"2px 7px"}}>{mealTagIcons[tag]} {tag}</span>))}
+              </div>
+            </>
+          )}
+
+          {/* RECIPES SUB-VIEW */}
+          {mealSubView==="recipes"&&(
+            <>
+              <div style={{fontSize:"11px",color:"#64748b",textAlign:"center",marginBottom:"12px"}}>Tap any recipe for full instructions & ingredients</div>
+              <div style={{display:"flex",flexDirection:"column",gap:"8px"}}>
+                {Object.entries(recipes).map(([name,r])=>(
+                  <div key={name} onClick={()=>setOpenRecipe(name)} style={{background:"rgba(255,255,255,0.04)",border:"1px solid #1e293b",borderRadius:"13px",padding:"11px 13px",cursor:"pointer",display:"flex",gap:"11px",alignItems:"center",transition:"all 0.2s"}}>
+                    <div style={{fontSize:"26px",flexShrink:0}}>{r.emoji}</div>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:"13px",fontWeight:"700",color:"#f0ede8",marginBottom:"3px"}}>{name}</div>
+                      <div style={{display:"flex",gap:"6px",flexWrap:"wrap",marginBottom:"3px"}}>
+                        <span style={{background:`${r.tagColor}22`,color:r.tagColor,border:`1px solid ${r.tagColor}44`,borderRadius:"99px",padding:"1px 6px",fontSize:"8px",fontWeight:"600"}}>{mealTagIcons[r.tag]} {r.tag}</span>
+                        <span style={{fontSize:"9px",color:"#475569"}}>\u23F1 {r.prepTime}</span>
+                        <span style={{fontSize:"9px",color:"#475569"}}>\uD83C\uDF7D {r.serves}</span>
+                      </div>
+                      <div style={{fontSize:"9px",color:"#64748b",lineHeight:"1.4"}}>{r.tip.slice(0,80)}{r.tip.length>80?"\u2026":""}</div>
+                    </div>
+                    <div style={{color:accent,fontSize:"16px",flexShrink:0}}>\u203A</div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {/* SHOPPING SUB-VIEW */}
+          {mealSubView==="shopping"&&(
+            <>
+              <div style={{background:"rgba(34,197,94,0.08)",border:"1px solid rgba(34,197,94,0.25)",borderRadius:"12px",padding:"11px 14px",marginBottom:"10px"}}>
+                <div style={{fontSize:"9px",color:"#86efac",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"6px"}}>\uD83D\uDCB5 Weekly Budget Breakdown</div>
+                <div style={{display:"flex",gap:"6px",flexWrap:"wrap",marginBottom:"7px"}}>
+                  {[{cat:"Proteins",est:"~$42",c:"#f59e0b"},{cat:"Produce",est:"~$28",c:"#22c55e"},{cat:"Dairy",est:"~$14",c:"#67e8f9"},{cat:"Pantry",est:"~$40",c:"#c4b5fd"},{cat:"Protein Powder",est:"~$15",c:"#fbbf24"},{cat:"Frozen",est:"~$6",c:"#3b82f6"}].map(b=>(
+                    <div key={b.cat} style={{background:`${b.c}10`,border:`1px solid ${b.c}30`,borderRadius:"8px",padding:"5px 9px",textAlign:"center"}}>
+                      <div style={{fontSize:"11px",fontWeight:"700",color:b.c}}>{b.est}</div>
+                      <div style={{fontSize:"8px",color:"#475569"}}>{b.cat}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"rgba(0,0,0,0.2)",borderRadius:"8px",padding:"7px 11px"}}>
+                  <span style={{fontSize:"10px",color:"#64748b"}}>Estimated total at H-E-B NB</span>
+                  <span style={{fontSize:"15px",fontWeight:"700",color:"#86efac"}}>~$145\u2013165</span>
+                </div>
+                <div style={{fontSize:"9px",color:"#475569",marginTop:"5px"}}>\u2705 Key swaps: chicken thighs \u00B7 tilapia \u00B7 80/20 beef \u00B7 frozen berries \u00B7 peanut butter \u00B7 skip a\u00E7a\u00ED week 1</div>
+              </div>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"7px"}}>
+                  <div style={{fontSize:"9px",color:"#64748b",textTransform:"uppercase",letterSpacing:"2px"}}>Weekly Shopping List</div>
+                  <div style={{fontSize:"10px",color:"#86efac",fontWeight:"600"}}>{shopDone}/{shopTotal} items \u2713</div>
+                </div>
+                <div style={{height:"4px",background:"#1e293b",borderRadius:"99px",overflow:"hidden",marginBottom:"8px"}}><div style={{height:"100%",width:`${Math.round((shopDone/shopTotal)*100)}%`,background:"linear-gradient(90deg,#22c55e,#86efac)",borderRadius:"99px",transition:"width 0.4s"}} /></div>
+                <div style={{display:"flex",gap:"5px",flexWrap:"wrap"}}>
+                  <button onClick={()=>setShopChecked({})} style={{fontSize:"9px",color:"#ef4444",background:"rgba(239,68,68,0.1)",border:"1px solid rgba(239,68,68,0.2)",borderRadius:"99px",padding:"3px 9px",cursor:"pointer"}}>Reset List</button>
+                  <span style={{fontSize:"9px",color:"#475569",padding:"3px 0"}}>Tap items to check off at the store</span>
+                </div>
+              </div>
+              {Object.entries(shoppingCategories).map(([cat,items])=>(
+                <div key={cat} style={{marginBottom:"10px"}}>
+                  <div style={{fontSize:"10px",fontWeight:"700",color:"#c4b5fd",marginBottom:"6px",paddingLeft:"2px"}}>{cat}</div>
+                  <div style={{display:"flex",flexDirection:"column",gap:"4px"}}>
+                    {items.map((item,i)=>{const key=`${cat}-${i}`;const chkd=shopChecked[key];return(
+                      <div key={i} onClick={()=>setShopChecked(p=>({...p,[key]:!p[key]}))} style={{display:"flex",gap:"9px",alignItems:"center",background:chkd?"rgba(34,197,94,0.06)":"rgba(255,255,255,0.03)",border:chkd?"1px solid rgba(34,197,94,0.25)":"1px solid #1e293b",borderRadius:"9px",padding:"8px 11px",cursor:"pointer",transition:"all 0.2s"}}>
+                        <div style={{width:"16px",height:"16px",borderRadius:"4px",border:chkd?"none":"1.5px solid #334155",background:chkd?"#22c55e":"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,transition:"all 0.2s"}}>{chkd&&<span style={{fontSize:"9px",color:"#000"}}>\u2713</span>}</div>
+                        <div style={{flex:1}}>
+                          <div style={{fontSize:"12px",color:chkd?"#475569":"#f0ede8",textDecoration:chkd?"line-through":"none",opacity:chkd?0.5:1}}>{item.item}</div>
+                          <div style={{fontSize:"9px",color:"#475569",marginTop:"1px"}}>{item.qty} <span style={{color:"#334155"}}>\u00B7 {item.note}</span></div>
+                        </div>
+                      </div>
+                    );})}
+                  </div>
+                </div>
+              ))}
+              <div style={{background:"rgba(251,191,36,0.07)",border:"1px solid rgba(251,191,36,0.2)",borderRadius:"11px",padding:"11px 14px",marginTop:"4px"}}>
+                <div style={{fontSize:"9px",color:"#fbbf24",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"7px"}}>\uD83D\uDCA1 New Braunfels Budget Tips</div>
+                {["\uD83C\uDFEA H-E-B on IH-35 is your best one-stop shop \u2014 Hill Country Fare is their budget store brand and it's excellent quality","\uD83D\uDED2 Walmart on S IH-35 beats HEB on pantry staples (spices, canned goods, peanut butter, oats)","\uD83D\uDCB0 Dollar Tree on Common St has spices for $1.25 \u2014 thyme, oregano, bay leaves, garlic powder","\uD83E\uDD66 Buy produce in bags (carrots, onions, sweet potatoes) \u2014 always cheaper per pound than loose","\uD83C\uDF57 Chicken thighs are ~$2.29/lb at HEB vs ~$4.50/lb for breasts \u2014 same protein, better flavour","\uD83D\uDC1F Tilapia at HEB is ~$3/lb vs $9+ for salmon \u2014 swap it in the fish recipes this week","\uD83C\uDF4C Bananas at HEB are typically $0.19\u20130.22/lb \u2014 buy two bunches and freeze the extras","\uD83D\uDCE6 Check the HEB app before you go \u2014 digital coupons stack with sale prices automatically"].map((t,i)=>(<div key={i} style={{fontSize:"10px",color:"#94a3b8",display:"flex",gap:"6px",marginBottom:"5px",lineHeight:"1.5"}}><span style={{flexShrink:0}}></span><span>{t}</span></div>))}
+              </div>
+            </>
+          )}
+
+          {/* PREP GUIDE SUB-VIEW */}
+          {mealSubView==="prep"&&(
+            <>
+              <div style={{textAlign:"center",marginBottom:"12px"}}>
+                <div style={{fontSize:"15px",fontWeight:"700",color:"#c4b5fd",marginBottom:"2px"}}>\uD83E\uDD61 Sunday Prep Guide</div>
+                <p style={{fontSize:"10px",color:"#64748b",margin:"0 0 5px"}}>All quantities for both of you. Tap to check off.</p>
+                <div style={{fontSize:"11px",color:"#9333ea"}}>{prepProg}/{prepGuide.length} tasks complete</div>
+                <div style={{height:"4px",background:"#1e293b",borderRadius:"99px",overflow:"hidden",maxWidth:"160px",margin:"4px auto 0"}}><div style={{height:"100%",width:`${(prepProg/prepGuide.length)*100}%`,background:"linear-gradient(90deg,#9333ea,#c4b5fd)",borderRadius:"99px",transition:"width 0.4s"}} /></div>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:"7px",marginBottom:"10px"}}>
+                {prepGuide.map(item=>{const done=prepDone[item.id];return(
+                  <div key={item.id} onClick={()=>setPrepDone(p=>({...p,[item.id]:!p[item.id]}))} style={{background:done?"rgba(147,51,234,0.1)":"rgba(255,255,255,0.03)",border:done?"1px solid rgba(147,51,234,0.4)":"1px solid #1e293b",borderRadius:"12px",padding:"11px",cursor:"pointer",transition:"all 0.2s",display:"flex",gap:"9px",alignItems:"flex-start"}}>
+                    <div style={{width:"24px",height:"24px",borderRadius:"50%",flexShrink:0,border:done?"none":"2px solid #334155",background:done?"#9333ea":"transparent",display:"flex",alignItems:"center",justifyContent:"center",fontSize:done?"11px":"15px"}}>{done?"\u2713":item.emoji}</div>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:"12px",fontWeight:"700",color:done?"#c4b5fd":"#f0ede8",textDecoration:done?"line-through":"none",opacity:done?0.7:1,marginBottom:"3px"}}>{item.title}</div>
+                      <div style={{display:"flex",gap:"9px",marginBottom:"4px"}}><span style={{fontSize:"9px",color:"#f59e0b"}}>\u23F1 {item.time}</span><span style={{fontSize:"9px",color:"#22c55e"}}>\uD83E\uDDCA {item.stores}</span></div>
+                      <div style={{fontSize:"10px",color:"#64748b",lineHeight:"1.6"}}>{item.instructions}</div>
+                    </div>
+                  </div>
+                );})}
+              </div>
+              <div style={{background:"rgba(6,182,212,0.07)",border:"1px solid rgba(6,182,212,0.2)",borderRadius:"12px",padding:"11px 14px",marginBottom:"8px"}}>
+                <div style={{fontSize:"9px",letterSpacing:"2px",color:"#06b6d4",textTransform:"uppercase",marginBottom:"7px"}}>\u23F0 Efficient Prep Order</div>
+                {["1. Start slow cooker chili \u2014 6 hrs hands-off","2. Roast 2 chickens + 2 sheet pans of veg (400\u00B0F)","3. Cook large quinoa batch on the stovetop","4. Boil 14 eggs while quinoa simmers (12 min)","5. Make 10 oat jars \u2014 5 plain (yours), 5 with protein (his)","6. Wednesday night: double turkey soup for Thu\u2013Fri lunches"].map((s,i)=>(<div key={i} style={{fontSize:"10px",color:"#94a3b8",display:"flex",gap:"6px",marginBottom:"3px"}}><span style={{color:"#06b6d4",flexShrink:0}}>\u2192</span><span>{s}</span></div>))}
+              </div>
+              <div style={{display:"flex",gap:"7px"}}>
+                {[{label:"\uD83D\uDC69 Her targets",cals:`${recalcCals(journeys.you,weights.you)}`,prot:"185g protein",goal:"Fat Loss",color:"#67e8f9"},{label:"\uD83D\uDC68 His targets",cals:`${recalcCals(journeys.him,weights.him)}`,prot:"200g protein",goal:"Lean Muscle",color:"#fbbf24"}].map(c=>(<div key={c.label} style={{flex:1,background:`${c.color}0e`,border:`1px solid ${c.color}28`,borderRadius:"10px",padding:"10px",textAlign:"center"}}><div style={{fontSize:"9px",color:c.color,fontWeight:"700",marginBottom:"2px"}}>{c.label}</div><div style={{fontSize:"13px",fontWeight:"700",color:"#f0ede8"}}>{c.cals} kcal</div><div style={{fontSize:"10px",color:"#22c55e"}}>{c.prot}</div><div style={{fontSize:"8px",color:"#64748b",marginTop:"2px"}}>{c.goal}</div></div>))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* \u2500\u2500 TIMELINE \u2500\u2500 */}
+      {view==="timeline"&&(
+        <div style={{maxWidth:"560px",margin:"0 auto",position:"relative",zIndex:1}}>
+          <div style={{fontSize:"11px",color:"#64748b",textAlign:"center",marginBottom:"12px"}}>Complete journey: {j.startWeight} lbs \u2192 {j.goalWeight} lbs</div>
+          <div style={{position:"relative",paddingLeft:"26px"}}>
+            <div style={{position:"absolute",left:"9px",top:"0",bottom:"0",width:"2px",background:"linear-gradient(180deg,#86efac,#1e293b)",borderRadius:"99px"}} />
+            {j.phases.map((p,i)=>{const unlk=j.goalType==="lose"?(i===0||curW<=j.phases[i-1].milestoneWeight):(i===0||curW>=j.phases[i-1].milestoneWeight);const comp=j.goalType==="lose"?curW<=p.milestoneWeight:curW>=p.milestoneWeight;const cur=i===phaseIdx;return(
+              <div key={p.id} style={{marginBottom:"16px",position:"relative"}}>
+                <div style={{position:"absolute",left:"-20px",top:"13px",width:"14px",height:"14px",borderRadius:"50%",background:comp?p.color:cur?p.color+"60":"#1e293b",border:`2px solid ${comp||cur?p.color:"#334155"}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"7px"}}>{comp?"\u2713":""}</div>
+                <div style={{background:cur?`${p.color}12`:"rgba(255,255,255,0.03)",border:`1px solid ${cur?p.color+"40":"#1e293b"}`,borderRadius:"12px",padding:"11px",opacity:unlk?1:0.5}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"4px"}}>
+                    <div style={{display:"flex",alignItems:"center",gap:"6px"}}><span style={{fontSize:"14px"}}>{unlk?p.emoji:"\uD83D\uDD12"}</span><div><div style={{fontSize:"12px",fontWeight:"700",color:cur?p.color:"#f0ede8"}}>Phase {p.id}: {p.name}</div><div style={{fontSize:"9px",color:"#475569"}}>{p.weeks}</div></div></div>
+                    <div style={{textAlign:"right"}}><div style={{fontSize:"10px",color:p.color,fontWeight:"600"}}>{p.milestoneWeight} lbs</div><div style={{fontSize:"8px",color:"#475569"}}>milestone</div></div>
+                  </div>
+                  <div style={{fontSize:"10px",color:"#64748b",marginBottom:"5px"}}>{p.subtitle}</div>
+                  {cur&&<div style={{background:`${p.color}18`,borderRadius:"6px",padding:"4px 8px",fontSize:"9px",color:p.color}}>\uD83D\uDCCD You are here \u2014 {Math.max(0,toNext).toFixed(0)} lbs to milestone</div>}
+                  {comp&&!cur&&<div style={{background:"rgba(34,197,94,0.12)",borderRadius:"6px",padding:"4px 8px",fontSize:"9px",color:"#86efac"}}>\u2705 {p.unlockMessage}</div>}
+                </div>
+              </div>
+            );})}
+          </div>
+          <div style={{background:"rgba(251,191,36,0.07)",border:"1px solid rgba(251,191,36,0.2)",borderRadius:"12px",padding:"11px",marginTop:"4px"}}>
+            <div style={{fontSize:"9px",color:"#fbbf24",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"6px"}}>\u2695\uFE0F Important Reminders</div>
+            {(person==="you"?["Get clearance from your OB or women's health physio before starting Phase 1 strength sessions","Recalculate your calories every 4 weeks \u2014 the auto-calc above does this automatically","Postpartum weight loss is slower than typical \u2014 that's normal and healthy","Stop and see your doctor if you experience any pain, bleeding or pelvic pressure during exercise"]:["See a physio if knee pain worsens during Phase 1 \u2014 TKEs should help but get checked","Recalculate calories every 4 weeks \u2014 your TDEE rises as you build muscle","If gaining more than 2 lbs/month, some may be fat \u2014 keep protein high and monitor","Deload week every 4th week of heavy training \u2014 reduces injury risk and improves gains"]).map((r,i)=>(<div key={i} style={{display:"flex",gap:"6px",marginBottom:"4px",fontSize:"10px",color:"#94a3b8"}}><span style={{color:"#fbbf24",flexShrink:0}}>\u2192</span><span>{r}</span></div>))}
+          </div>
+        </div>
+      )}
+
+      <div style={{textAlign:"center",marginTop:"18px",fontSize:"9px",color:"#1e293b",position:"relative",zIndex:1}}>
+        Log weight \u00B7 Check off meals \u00B7 Tap View Recipe \u00B7 Shop smarter \u00B7 All GF \u00B7 Postpartum safe \u00B7 Knee-friendly
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(JourneyGuide));
+  </script>
+</body>
+</html>
